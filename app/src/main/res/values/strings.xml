@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Semua teks antarmuka Teman Sehat. Sumber: docs/ui-brief.md dan desain di design.pen.
+  Jangan menulis teks langsung di kode Kotlin; pakai stringResource(R.string.…).
+-->
+<resources>
+    <string name="app_name">Teman Sehat</string>
+
+    <!-- Umum -->
+    <string name="action_back">Kembali</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_open_settings">Buka pengaturan</string>
+    <string name="optional_suffix">%1$s (tidak wajib)</string>
+    <string name="pick_date">Pilih tanggal</string>
+    <string name="pick_time">Pilih waktu</string>
+    <string name="dialog_ok">Pilih</string>
+    <string name="separator_dot">%1$s · %2$s</string>
+    <string name="list_and">%1$s dan %2$s</string>
+
+    <!-- Navigasi bawah -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_medicine">Obat</string>
+    <string name="nav_checkup">Kontrol</string>
+    <string name="nav_notes">Catatan</string>
+    <string name="nav_more">Lainnya</string>
+
+    <!-- Selamat datang -->
+    <string name="welcome_title">Selamat datang di Teman Sehat</string>
+    <string name="welcome_body">Teman Sehat mengingatkan jadwal minum obat dan jadwal kontrol Anda. Anda juga bisa mencatat keluhan untuk dibawa saat berobat.</string>
+    <string name="disclaimer">Catatan di aplikasi ini milik Anda sendiri. Aplikasi ini tidak menggantikan saran dokter, resep, atau rekam medis rumah sakit.</string>
+    <string name="welcome_start">Mulai</string>
+
+    <!-- Profil -->
+    <string name="profile_create_title">Buat profil Anda</string>
+    <string name="profile_create_body">Data ini hanya disimpan di ponsel Anda.</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_name_label">Nama lengkap</string>
+    <string name="profile_name_placeholder">Contoh: Maria Tambunan</string>
+    <string name="profile_name_helper">Nama ini dipakai untuk menyapa Anda.</string>
+    <string name="profile_type_label">Jenis pasien</string>
+    <string name="patient_type_bpjs">BPJS Kesehatan</string>
+    <string name="patient_type_umum">Umum</string>
+    <string name="profile_phone_label">Nomor telepon</string>
+    <string name="profile_phone_placeholder">Contoh: 081234567890</string>
+    <string name="profile_phone_helper">Boleh dikosongkan.</string>
+    <string name="profile_save">Simpan profil</string>
+
+    <!-- Izin notifikasi -->
+    <string name="permission_title">Izinkan pengingat</string>
+    <string name="permission_body">Teman Sehat perlu izin notifikasi supaya bisa mengingatkan Anda tepat waktu. Anda bisa mengubahnya kapan saja di pengaturan ponsel.</string>
+    <string name="permission_allow">Izinkan notifikasi</string>
+    <string name="permission_skip">Nanti saja</string>
+    <string name="permission_preview_time">sekarang</string>
+    <!-- Contoh isi notifikasi dari data contoh di docs/ui-brief.md. Bukan saran minum obat. -->
+    <string name="permission_preview_dose">Amlodipin 5 mg, 1 tablet, sesudah makan</string>
+
+    <!-- Beranda -->
+    <string name="greeting_morning">Selamat pagi, %1$s</string>
+    <string name="greeting_noon">Selamat siang, %1$s</string>
+    <string name="greeting_afternoon">Selamat sore, %1$s</string>
+    <string name="greeting_evening">Selamat malam, %1$s</string>
+    <string name="home_today_medicine">Obat hari ini</string>
+    <string name="home_taken_count">%1$d dari %2$d diminum</string>
+    <string name="home_next_checkup">Kontrol berikutnya</string>
+    <string name="home_all_taken">Semua obat hari ini sudah diminum.</string>
+    <string name="home_no_checkup">Belum ada jadwal kontrol.</string>
+    <string name="home_see_history">Lihat riwayat</string>
+    <string name="home_reminder_warning">Pengingat mungkin tidak berbunyi.</string>
+    <string name="home_reminder_warning_action">Periksa pengaturan</string>
+    <string name="home_reminder_warning_body">Izin notifikasi atau alarm tepat waktu belum diberikan.</string>
+
+    <!-- Status dosis -->
+    <string name="dose_confirm">Tandai sudah diminum</string>
+    <string name="dose_status_taken">Sudah diminum</string>
+    <string name="dose_status_pending">Belum dikonfirmasi</string>
+    <string name="dose_detail">%1$s, %2$s</string>
+
+    <!-- Konfirmasi minum obat -->
+    <string name="confirm_title">Waktunya minum obat</string>
+    <string name="confirm_body">Tekan tombol di bawah setelah obat diminum. Anda bisa mengurungkannya jika salah tekan.</string>
+    <string name="confirm_taken_body">Obat ini sudah tercatat diminum.</string>
+    <string name="confirm_not_found">Jadwal obat ini tidak ditemukan. Mungkin obatnya sudah dihapus.</string>
+
+    <!-- Obat -->
+    <string name="medicine_title">Obat</string>
+    <string name="medicine_add_title">Tambah obat</string>
+    <string name="medicine_edit_title">Ubah obat</string>
+    <string name="medicine_finished_section">Sudah selesai</string>
+    <string name="medicine_name_label">Nama obat</string>
+    <string name="medicine_name_placeholder">Contoh: Amlodipin 5 mg</string>
+    <string name="medicine_name_helper">Tulis seperti di kemasan atau resep.</string>
+    <string name="medicine_dose_label">Dosis</string>
+    <string name="medicine_dose_helper">Ikuti resep, misalnya 1 tablet.</string>
+    <string name="medicine_rule_label">Aturan pakai</string>
+    <string name="medicine_rule_helper">Misalnya sesudah makan.</string>
+    <string name="medicine_times_label">Waktu minum</string>
+    <string name="medicine_times_helper">Tambahkan satu waktu untuk setiap kali minum.</string>
+    <string name="medicine_add_time">Tambah waktu</string>
+    <string name="medicine_start_label">Tanggal mulai</string>
+    <string name="medicine_end_label">Tanggal selesai</string>
+    <string name="medicine_end_helper">Kosongkan jika obat diminum terus.</string>
+    <string name="medicine_save">Simpan obat</string>
+    <string name="medicine_delete">Hapus obat</string>
+    <string name="medicine_delete_title">Hapus obat ini?</string>
+    <string name="medicine_delete_body">Pengingat untuk obat ini akan berhenti. Riwayatnya ikut terhapus dan tidak bisa dikembalikan.</string>
+    <string name="medicine_empty">Belum ada obat di sini. Tambahkan obat pertama Anda supaya kami bisa mengingatkan.</string>
+
+    <!-- Kontrol -->
+    <string name="checkup_title">Kontrol</string>
+    <string name="checkup_add_title">Tambah jadwal kontrol</string>
+    <string name="checkup_edit_title">Ubah jadwal kontrol</string>
+    <string name="checkup_upcoming">Akan datang</string>
+    <string name="checkup_past">Sudah lewat</string>
+    <string name="checkup_date_label">Tanggal kontrol</string>
+    <string name="checkup_clinic_label">Poli tujuan</string>
+    <string name="checkup_clinic_helper">Misalnya Poli Penyakit Dalam.</string>
+    <string name="checkup_doctor_label">Nama dokter</string>
+    <string name="checkup_note_label">Catatan</string>
+    <string name="checkup_note_helper">Misalnya bawa hasil laboratorium.</string>
+    <string name="checkup_save">Simpan jadwal</string>
+    <string name="checkup_delete">Hapus jadwal</string>
+    <string name="checkup_delete_title">Hapus jadwal kontrol ini?</string>
+    <string name="checkup_delete_body">Pengingat untuk jadwal ini akan berhenti. Jadwal ini tidak bisa dikembalikan.</string>
+    <string name="checkup_empty">Belum ada jadwal kontrol. Tambahkan tanggal kontrol dari rumah sakit supaya tidak terlewat.</string>
+
+    <!-- Catatan -->
+    <string name="notes_title">Catatan</string>
+    <string name="notes_tab_complaint">Keluhan</string>
+    <string name="notes_tab_health">Kesehatan</string>
+    <string name="complaint_add">Tambah keluhan</string>
+    <string name="complaint_add_title">Tambah keluhan</string>
+    <string name="complaint_edit_title">Ubah keluhan</string>
+    <string name="complaint_date_label">Tanggal</string>
+    <string name="complaint_text_label">Keluhan</string>
+    <string name="complaint_text_placeholder">Contoh: pusing sejak pagi</string>
+    <string name="complaint_text_helper">Tulis yang Anda rasakan dengan kata-kata sendiri.</string>
+    <string name="complaint_save">Simpan keluhan</string>
+    <string name="complaint_delete">Hapus keluhan</string>
+    <string name="complaint_delete_title">Hapus keluhan ini?</string>
+    <string name="complaint_delete_body">Catatan keluhan ini akan terhapus dan tidak bisa dikembalikan.</string>
+    <string name="complaint_empty">Belum ada catatan keluhan. Catat yang Anda rasakan supaya mudah diceritakan ke dokter.</string>
+    <string name="measurement_add">Tambah catatan kesehatan</string>
+    <string name="measurement_add_title">Tambah catatan kesehatan</string>
+    <string name="measurement_edit_title">Ubah catatan kesehatan</string>
+    <string name="measurement_date_label">Tanggal</string>
+    <string name="measurement_type_label">Jenis pengukuran</string>
+    <string name="measurement_type_blood_pressure">Tekanan darah</string>
+    <string name="measurement_type_blood_sugar">Gula darah</string>
+    <string name="measurement_type_weight">Berat badan</string>
+    <string name="measurement_value_label">Nilai</string>
+    <string name="measurement_value_placeholder_blood_pressure">Contoh: 130/85</string>
+    <string name="measurement_value_placeholder_blood_sugar">Contoh: 110</string>
+    <string name="measurement_value_placeholder_weight">Contoh: 62</string>
+    <string name="measurement_value_helper">Satuan terisi otomatis: mmHg, mg/dL, atau kg.</string>
+    <string name="measurement_note_label">Keterangan</string>
+    <string name="measurement_note_helper">Misalnya diukur sebelum sarapan.</string>
+    <string name="measurement_save">Simpan catatan</string>
+    <string name="measurement_delete">Hapus catatan</string>
+    <string name="measurement_delete_title">Hapus catatan kesehatan ini?</string>
+    <string name="measurement_delete_body">Hasil pengukuran ini akan terhapus dan tidak bisa dikembalikan.</string>
+    <string name="measurement_empty">Belum ada catatan kesehatan. Catat hasil ukur seperti tekanan darah atau berat badan.</string>
+    <string name="unit_mmhg">mmHg</string>
+    <string name="unit_mgdl">mg/dL</string>
+    <string name="unit_kg">kg</string>
+    <string name="measurement_value_with_unit">%1$s %2$s</string>
+
+    <!-- Riwayat -->
+    <string name="history_title">Riwayat pengobatan</string>
+    <string name="history_filter_all">Semua</string>
+    <string name="history_filter_medicine">Obat</string>
+    <string name="history_filter_checkup">Kontrol</string>
+    <string name="history_filter_notes">Catatan</string>
+    <string name="history_scheduled">Jadwal %1$s</string>
+    <string name="history_scheduled_confirmed">Jadwal %1$s · dikonfirmasi %2$s</string>
+    <string name="history_checkup">Kontrol %1$s</string>
+    <string name="history_complaint">Keluhan</string>
+    <string name="history_measurement">Catatan kesehatan</string>
+    <string name="history_measurement_title">%1$s %2$s</string>
+    <string name="history_empty">Riwayat masih kosong. Catatan minum obat dan kontrol Anda akan muncul di sini.</string>
+
+    <!-- Lainnya -->
+    <string name="more_title">Lainnya</string>
+    <string name="more_history">Riwayat pengobatan</string>
+    <string name="more_history_sub">Obat, kontrol, dan catatan</string>
+    <string name="more_hospital">Informasi rumah sakit</string>
+    <string name="more_hospital_sub">Alamat, telepon, jadwal dokter</string>
+    <string name="more_profile">Profil</string>
+    <string name="more_profile_sub">Nama dan jenis pasien</string>
+    <string name="more_reminders">Pengaturan pengingat</string>
+    <string name="more_reminders_sub">Status notifikasi</string>
+    <string name="more_backup">Cadangkan data</string>
+    <string name="more_backup_sub">Simpan dan pulihkan salinan</string>
+
+    <!-- Informasi rumah sakit -->
+    <string name="hospital_title">Informasi rumah sakit</string>
+    <string name="hospital_name">RSUD Nganjuk</string>
+    <string name="hospital_note">Jadwal dokter bisa berubah. Lihat jadwal terbaru di situs resmi RSUD Nganjuk.</string>
+    <string name="hospital_schedule_link">Lihat jadwal dokter di situs RSUD Nganjuk</string>
+    <string name="hospital_source">Sumber: %1$s. Diperbarui %2$s.</string>
+    <string name="hospital_offline">Ponsel tidak tersambung ke internet. Sambungkan dulu, lalu coba lagi.</string>
+    <string name="hospital_no_browser">Tidak ada aplikasi untuk membuka tautan ini.</string>
+    <string name="hospital_url" translatable="false">https://rsud.nganjukkab.go.id/</string>
+    <string name="hospital_source_name">situs resmi RSUD Nganjuk</string>
+    <string name="hospital_updated_placeholder">[tanggal]</string>
+    <string name="hospital_address_title">Alamat</string>
+    <string name="hospital_address_value">[Salin alamat dari situs resmi RSUD Nganjuk]</string>
+    <string name="hospital_phone_title">Telepon</string>
+    <string name="hospital_phone_value">[Salin nomor telepon dari situs resmi RSUD Nganjuk]</string>
+    <string name="hospital_services_title">Layanan</string>
+    <string name="hospital_services_value">[Salin daftar poli dan layanan dari situs resmi RSUD Nganjuk]</string>
+
+    <!-- Pengaturan pengingat -->
+    <string name="reminders_title">Pengaturan pengingat</string>
+    <string name="reminders_ready_title">Pengingat siap</string>
+    <string name="reminders_ready_body">Pengingat obat dan kontrol akan berbunyi tepat waktu di ponsel ini.</string>
+    <string name="reminders_action_title">Ada pengaturan yang perlu diubah</string>
+    <string name="reminders_action_body">Pengingat bisa terlambat atau tidak berbunyi sampai pengaturan di bawah diubah.</string>
+    <string name="reminders_notification_title">Notifikasi</string>
+    <string name="reminders_notification_body">Supaya pengingat bisa muncul.</string>
+    <string name="reminders_exact_title">Alarm tepat waktu</string>
+    <string name="reminders_exact_body">Supaya pengingat berbunyi tepat pada jamnya.</string>
+    <string name="reminders_battery_title">Hemat baterai</string>
+    <string name="reminders_battery_body">Supaya ponsel tidak menunda pengingat.</string>
+    <string name="reminders_status_allowed">Diizinkan</string>
+    <string name="reminders_status_not_allowed">Belum diizinkan</string>
+    <string name="reminders_status_unrestricted">Tidak dibatasi</string>
+    <string name="reminders_status_restricted">Dibatasi</string>
+
+    <!-- Cadangkan data -->
+    <string name="backup_title">Cadangkan data</string>
+    <string name="backup_body">Semua data Teman Sehat hanya ada di ponsel ini. Simpan salinannya supaya data tidak hilang jika ponsel rusak, hilang, atau diganti.</string>
+    <string name="backup_last">Salinan terakhir: %1$s</string>
+    <string name="backup_never">Belum pernah membuat salinan.</string>
+    <string name="backup_note">File salinan berisi data kesehatan Anda. Simpan di tempat yang aman dan jangan dibagikan ke orang lain.</string>
+    <string name="backup_save">Simpan salinan data</string>
+    <string name="backup_restore">Pulihkan dari salinan</string>
+    <string name="backup_restore_title">Pulihkan data dari salinan?</string>
+    <string name="backup_restore_body">Data di ponsel ini akan diganti dengan isi salinan. Data yang dibuat sesudah salinan itu akan hilang.</string>
+    <string name="backup_restore_confirm">Pulihkan data</string>
+    <string name="backup_saved">Salinan data sudah disimpan.</string>
+    <string name="backup_restored">Data sudah dipulihkan.</string>
+    <string name="backup_invalid">File ini bukan salinan Teman Sehat. Pilih file lain.</string>
+    <string name="backup_file_name">teman-sehat-salinan-%1$s.json</string>
+
+    <!-- Pesan -->
+    <string name="msg_dose_confirmed">Tercatat sudah diminum.</string>
+    <string name="msg_medicine_saved">Obat sudah disimpan.</string>
+    <string name="msg_checkup_saved">Jadwal kontrol sudah disimpan.</string>
+    <string name="msg_note_saved">Catatan sudah disimpan.</string>
+    <string name="msg_profile_saved">Profil sudah diperbarui.</string>
+    <string name="msg_deleted">Data sudah dihapus.</string>
+    <string name="msg_save_failed">Data belum tersimpan. Coba simpan lagi.</string>
+
+    <!-- Galat formulir -->
+    <string name="error_required">Bagian ini perlu diisi.</string>
+    <string name="error_end_before_start">Tanggal selesai harus sesudah tanggal mulai.</string>
+    <string name="error_date_past">Tanggal ini sudah lewat. Pilih hari ini atau tanggal sesudahnya.</string>
+    <string name="error_time_duplicate">Waktu ini sudah ada. Pilih waktu lain.</string>
+    <string name="error_value_invalid">Tulis angka saja, misalnya %1$s.</string>
+
+    <!-- Notifikasi -->
+    <string name="channel_medicine_name">Pengingat obat</string>
+    <string name="channel_medicine_description">Pengingat waktu minum obat.</string>
+    <string name="channel_checkup_name">Pengingat kontrol</string>
+    <string name="channel_checkup_description">Pengingat sehari sebelum jadwal kontrol.</string>
+    <string name="notif_dose_title">Waktunya minum obat</string>
+    <string name="notif_dose_body">%1$s.</string>
+    <string name="notif_checkup_title">Besok jadwal kontrol</string>
+    <string name="notif_checkup_body">%1$s, %2$s.</string>
+</resources>
