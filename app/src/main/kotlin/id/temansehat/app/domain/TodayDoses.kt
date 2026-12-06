@@ -7,19 +7,14 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-/** Keadaan satu jadwal minum obat di Beranda. */
 enum class TodayDoseState {
-  /** Jamnya belum tiba. Kartu hanya menampilkan jam, nama, dan dosis. */
   NOT_DUE,
 
-  /** Jamnya sudah tiba dan belum ditandai. Kartu menampilkan "Belum dikonfirmasi" dan tombol konfirmasi. */
   PENDING,
 
-  /** Sudah ditandai diminum. */
   TAKEN,
 }
 
-/** Satu jadwal minum obat hari ini. */
 data class TodayDose(
   val medicineId: Long,
   val date: LocalDate,
@@ -31,16 +26,6 @@ data class TodayDose(
 )
 
 object TodayDoses {
-  /**
-   * Menyusun daftar obat hari ini dari buku dosis dan jadwal saat ini.
-   *
-   * - Baris di buku dosis untuk hari ini dipakai apa adanya (status tersimpan).
-   * - Jadwal hari ini yang belum punya baris: jika jamnya belum tiba, "belum tiba";
-   *   jika sudah tiba dan masih di dalam masa catat obat itu, "belum dikonfirmasi"
-   *   (barisnya akan dibuat oleh pengisian buku dosis berikutnya).
-   *
-   * Hasil diurutkan menurut jam, lalu nama obat.
-   */
   fun build(medicines: List<MedicineWithTimes>, logsToday: List<DoseLogEntity>, now: LocalDateTime): List<TodayDose> {
     val today = now.toLocalDate()
     val result = mutableListOf<TodayDose>()
@@ -70,7 +55,6 @@ object TodayDoses {
           when {
             at.isAfter(now) -> TodayDoseState.NOT_DUE
             at.isAfter(medicine.ledgerThrough) -> TodayDoseState.PENDING
-            // Jadwal ini sengaja tidak dicatat, misalnya obat baru ditambahkan sesudah jam ini.
             else -> null
           } ?: continue
         result += TodayDose(medicine.id, today, time, medicine.name, medicine.dose, medicine.usageRule, state)

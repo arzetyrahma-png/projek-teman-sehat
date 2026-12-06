@@ -21,10 +21,6 @@ import androidx.compose.ui.unit.dp
 import id.temansehat.app.R
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Kartu satu dosis: jam, nama obat, dan aturan pakai. Tombol konfirmasi hanya muncul
- * saat [status] belum dikonfirmasi dan [onConfirm] diberikan.
- */
 @Composable
 fun DoseCard(
   time: String,
@@ -36,7 +32,6 @@ fun DoseCard(
 ) {
   val scheme = MaterialTheme.colorScheme
   val typography = MaterialTheme.typography
-  // Nama obat dibuat lebih besar dari titleMedium, dengan ukuran dari headlineSmall agar tetap dari skala teks.
   val nameStyle =
     typography.titleMedium.copy(
       fontSize = typography.headlineSmall.fontSize,

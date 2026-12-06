@@ -31,8 +31,7 @@ import id.temansehat.app.ui.components.StatusBanner
 import id.temansehat.app.ui.components.TsTopBar
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
-
-/** Pengaturan pengingat: status tiga pengaturan ponsel dan tombol untuk membukanya. */
+S
 @Composable
 fun RemindersRoute(onBack: () -> Unit, viewModel: RemindersViewModel = viewModel(factory = RemindersViewModel.Factory)) {
   val status by viewModel.status.collectAsStateWithLifecycle()

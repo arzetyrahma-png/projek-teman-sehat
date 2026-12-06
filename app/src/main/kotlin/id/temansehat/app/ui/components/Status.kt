@@ -36,12 +36,8 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.LocalStatusColors
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/** Status satu dosis obat di layar: sudah diminum atau belum dikonfirmasi. */
 enum class DoseStatusUi { Taken, Pending }
 
-/**
- * Label status dosis berupa ikon dan teks di atas latar berwarna. Tidak bisa diketuk.
- */
 @Composable
 fun StatusLabel(status: DoseStatusUi, modifier: Modifier = Modifier) {
   val colors = LocalStatusColors.current
@@ -71,10 +67,6 @@ fun StatusLabel(status: DoseStatusUi, modifier: Modifier = Modifier) {
   }
 }
 
-/**
- * Kotak pemberitahuan status pengingat. [positive] memakai warna hijau, selain itu kuning.
- * [actionText] dan [onAction] menampilkan tombol di bawah isi.
- */
 @Composable
 fun StatusBanner(
   title: String,
@@ -124,10 +116,6 @@ fun StatusBanner(
   }
 }
 
-/**
- * Baris pengaturan dengan ikon, judul, keterangan, dan status. Status ditampilkan dengan ikon dan teks.
- * Isi [actionText] dan [onAction] untuk tombol yang membuka pengaturan ponsel.
- */
 @Composable
 fun SettingRow(
   icon: ImageVector,

@@ -11,16 +11,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-/** Isi layar Catatan: dua daftar untuk dua tab. */
 data class NotesUiState(
   val loading: Boolean = true,
-  /** Keluhan, yang terbaru di atas. */
   val complaints: List<ComplaintEntity> = emptyList(),
-  /** Catatan kesehatan, yang terbaru di atas. */
   val measurements: List<MeasurementEntity> = emptyList(),
 )
 
-/** Mengambil kedua daftar catatan dari repositori. Urutan sudah diatur oleh database. */
 class NotesViewModel(repository: NotesRepository) : ViewModel() {
   val uiState: StateFlow<NotesUiState> =
     combine(repository.observeComplaints(), repository.observeMeasurements()) { complaints, measurements ->

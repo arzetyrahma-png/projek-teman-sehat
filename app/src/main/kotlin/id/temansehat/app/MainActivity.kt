@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Satu-satunya activity. Menerima ketukan notifikasi dan menjalankan mesin pengingat setiap kali dibuka. */
 class MainActivity : ComponentActivity() {
   private val deepLinks = Channel<DeepLink>(Channel.BUFFERED)
 
@@ -77,7 +76,6 @@ class MainActivity : ComponentActivity() {
   }
 }
 
-/** Memeriksa satu kali apakah profil sudah ada, untuk menentukan layar pertama. */
 class StartViewModel(profiles: ProfileRepository) : ViewModel() {
   val hasProfile: StateFlow<Boolean?> =
     flow { emit(profiles.get() != null) }.stateIn(viewModelScope, SharingStarted.Eagerly, null)

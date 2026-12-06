@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Status pengaturan pengingat. Dibaca ulang setiap kali layar tampil. */
 class RemindersViewModel(val settings: ReminderSettings) : ViewModel() {
   private val _status = MutableStateFlow(settings.read())
   val status: StateFlow<ReminderStatus> = _status.asStateFlow()

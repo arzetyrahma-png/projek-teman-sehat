@@ -9,10 +9,8 @@ import id.temansehat.app.data.db.dao.MeasurementDao
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
-/** Isian formulir catatan kesehatan. [value2] hanya untuk tekanan darah. */
 data class MeasurementInput(val date: LocalDate, val type: MeasurementType, val value1: Double, val value2: Double?, val note: String?)
 
-/** Catatan keluhan dan catatan kesehatan. */
 class NotesRepository(private val complaints: ComplaintDao, private val measurements: MeasurementDao, private val clock: AppClock) {
   fun observeComplaints(): Flow<List<ComplaintEntity>> = complaints.observeAll()
 

@@ -35,13 +35,11 @@ import id.temansehat.app.ui.components.PrimaryButton
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/** Layar pembuka: perkenalan singkat dan catatan bahwa aplikasi tidak menggantikan dokter. */
 @Composable
 fun WelcomeRoute(onStart: () -> Unit) {
   WelcomeScreen(onStart = onStart)
 }
 
-/** Tampilan layar pembuka. Tombol Mulai selalu terlihat di bagian bawah. */
 @Composable
 fun WelcomeScreen(onStart: () -> Unit) {
   Column(Modifier.fillMaxSize().cornerGlow().windowInsetsPadding(WindowInsets.statusBars)) {

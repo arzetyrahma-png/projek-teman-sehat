@@ -45,18 +45,12 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 
-/** Contoh format tekanan darah untuk pesan galat Nilai, dari docs/ui-brief.md ("Tekanan darah 130/85 mmHg"). */
 private const val EXAMPLE_BLOOD_PRESSURE = "130/85"
 
-/** Contoh format gula darah untuk pesan galat Nilai, dari docs/ui-brief.md ("Gula darah 110 mg/dL"). */
 private const val EXAMPLE_BLOOD_SUGAR = "110"
 
-/** Contoh format berat badan untuk pesan galat Nilai, dari docs/ui-brief.md ("Berat badan 62 kg"). */
 private const val EXAMPLE_WEIGHT = "62"
 
-/**
- * Formulir Tambah atau Ubah catatan kesehatan. [measurementId] null berarti tambah baru.
- */
 @Composable
 fun MeasurementFormRoute(
   measurementId: Long?,
@@ -89,10 +83,6 @@ fun MeasurementFormRoute(
   )
 }
 
-/**
- * Isi formulir catatan kesehatan: tanggal, jenis, nilai, dan keterangan. Satuan di kolom Nilai
- * mengikuti jenis yang dipilih. Tekanan darah memakai papan ketik teks karena butuh tanda "/".
- */
 @Composable
 fun MeasurementFormScreen(
   state: MeasurementFormUiState,
@@ -127,7 +117,6 @@ fun MeasurementFormScreen(
       )
       val valueError =
         state.valueError?.let { error ->
-          // VALUE_INVALID butuh contoh format di dalam teksnya, jadi tidak lewat messageRes().
           if (error == FieldError.VALUE_INVALID) stringResource(R.string.error_value_invalid, state.type.example())
           else stringResource(error.messageRes())
         }
@@ -150,7 +139,6 @@ fun MeasurementFormScreen(
         imeAction = ImeAction.Done,
       )
     }
-    // Tombol utama selalu terlihat di bawah, juga saat papan ketik terbuka.
     Column(
       modifier =
         Modifier.fillMaxWidth()
@@ -175,7 +163,6 @@ fun MeasurementFormScreen(
   }
 }
 
-/** Contoh format untuk jenis ini, dipakai di pesan galat Nilai. */
 private fun MeasurementType.example(): String =
   when (this) {
     MeasurementType.BLOOD_PRESSURE -> EXAMPLE_BLOOD_PRESSURE
@@ -183,7 +170,6 @@ private fun MeasurementType.example(): String =
     MeasurementType.WEIGHT -> EXAMPLE_WEIGHT
   }
 
-/** Contoh yang tampil di dalam kolom Nilai saat kosong. */
 @StringRes
 private fun MeasurementType.placeholderRes(): Int =
   when (this) {

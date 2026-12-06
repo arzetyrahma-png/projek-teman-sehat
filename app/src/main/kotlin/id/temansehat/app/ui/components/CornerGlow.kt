@@ -8,10 +8,6 @@ import androidx.compose.ui.graphics.Color
 import id.temansehat.app.ui.theme.Blue100
 import id.temansehat.app.ui.theme.Teal200
 
-/**
- * Cahaya lembut di pojok kanan atas, seperti di desain. Digambar di belakang isi.
- * Hanya hiasan, tidak membawa informasi.
- */
 fun Modifier.cornerGlow(): Modifier =
   drawBehind {
     val radius = size.width * 0.75f

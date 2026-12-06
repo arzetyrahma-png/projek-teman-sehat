@@ -10,10 +10,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import id.temansehat.app.R
 
-/**
- * Membuat satu [Font] dari berkas font variabel dengan ketebalan tertentu.
- * Berkas font ada di `res/font` dan ikut terpasang di aplikasi, jadi tetap tampil tanpa internet.
- */
 @OptIn(ExperimentalTextApi::class)
 private fun variableFont(resId: Int, weight: FontWeight): Font =
   Font(
@@ -22,7 +18,6 @@ private fun variableFont(resId: Int, weight: FontWeight): Font =
     variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
   )
 
-/** Outfit dipakai untuk judul dan angka besar, misalnya jam minum obat. */
 val Outfit =
   FontFamily(
     variableFont(R.font.outfit, FontWeight.Medium),
@@ -30,7 +25,6 @@ val Outfit =
     variableFont(R.font.outfit, FontWeight.Bold),
   )
 
-/** Manrope dipakai untuk teks isi, label, dan tombol. */
 val Manrope =
   FontFamily(
     variableFont(R.font.manrope, FontWeight.Normal),
@@ -39,10 +33,6 @@ val Manrope =
     variableFont(R.font.manrope, FontWeight.Bold),
   )
 
-/**
- * Skala teks Teman Sehat. Teks isi paling kecil 16sp supaya mudah dibaca
- * oleh pasien lanjut usia (lihat docs/ui-brief.md, bagian "Users and design rules").
- */
 val Typography =
   Typography(
     // Jam minum obat di kartu dosis dan layar konfirmasi.

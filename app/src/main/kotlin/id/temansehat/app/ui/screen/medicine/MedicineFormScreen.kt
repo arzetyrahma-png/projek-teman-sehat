@@ -44,7 +44,6 @@ import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 import java.time.LocalTime
 
-/** Formulir Tambah atau Ubah obat. [medicineId] null berarti tambah baru. */
 @Composable
 fun MedicineFormRoute(
   medicineId: Long?,
@@ -53,7 +52,6 @@ fun MedicineFormRoute(
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val snackbar = LocalAppSnackbar.current
-  // Teks pesan diambil di sini (di dalam composable), lalu dipilih saat kejadian datang.
   val savedText = stringResource(R.string.msg_medicine_saved)
   val deletedText = stringResource(R.string.msg_deleted)
   val saveFailedText = stringResource(R.string.msg_save_failed)
@@ -66,7 +64,6 @@ fun MedicineFormRoute(
       FormEvent.SaveFailed -> snackbar.show(saveFailedText)
     }
   }
-  // Obat yang sudah tidak ada (misalnya dihapus di tempat lain) langsung menutup formulir.
   LaunchedEffect(state.notFound) {
     if (state.notFound) onClose()
   }
@@ -89,10 +86,6 @@ fun MedicineFormRoute(
   )
 }
 
-/**
- * Isi formulir obat. Obat yang sudah selesai menampilkan isiannya tanpa tombol Simpan, Tambah waktu,
- * Hapus waktu, atau Hapus tanggal selesai. Hanya tombol Hapus obat yang tersisa.
- */
 @Composable
 fun MedicineFormScreen(
   state: MedicineFormUiState,
@@ -165,7 +158,6 @@ fun MedicineFormScreen(
         onClear = if (editable) onEndClear else null,
       )
     }
-    // Tombol utama selalu terlihat di bawah, juga saat papan ketik terbuka.
     Column(
       modifier =
         Modifier.fillMaxWidth()
@@ -192,10 +184,6 @@ fun MedicineFormScreen(
   }
 }
 
-/**
- * Bagian waktu minum: satu [TimeField] per waktu, tombol Tambah waktu, dan teks bantuan.
- * Tombol Hapus di tiap waktu hanya muncul jika ada lebih dari satu waktu.
- */
 @Composable
 private fun TimesSection(
   state: MedicineFormUiState,
@@ -222,7 +210,6 @@ private fun TimesSection(
     if (editable) {
       SecondaryButton(text = stringResource(R.string.medicine_add_time), onClick = onTimeAdd)
     }
-    // Galat waktu menggantikan teks bantuan, sama seperti kolom isian lain.
     val timesError = state.timesError?.let { stringResource(it.messageRes()) }
     Text(
       text = timesError ?: stringResource(R.string.medicine_times_helper),

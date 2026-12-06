@@ -41,7 +41,6 @@ import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 import java.time.LocalTime
 
-/** Konfirmasi minum obat, dibuka dari notifikasi. */
 @Composable
 fun ConfirmDoseRoute(
   medicineId: Long,
@@ -59,10 +58,6 @@ fun ConfirmDoseRoute(
   ConfirmDoseScreen(state = state, onBack = onClose, onConfirm = viewModel::confirm)
 }
 
-/**
- * Satu jadwal obat dengan tombol "Tandai sudah diminum". Setelah ditandai, layar tetap terbuka
- * dan menampilkan "Sudah diminum", supaya pasien melihat hasilnya dan bisa mengurungkan.
- */
 @Composable
 fun ConfirmDoseScreen(state: ConfirmDoseUiState, onBack: () -> Unit, onConfirm: () -> Unit) {
   Column(Modifier.fillMaxSize()) {
@@ -100,7 +95,6 @@ fun ConfirmDoseScreen(state: ConfirmDoseUiState, onBack: () -> Unit, onConfirm: 
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
     }
-    // Tombol hanya muncul jika jadwalnya sudah tiba dan belum ditandai.
     if (dose?.state == TodayDoseState.PENDING) {
       PrimaryButton(
         text = stringResource(R.string.dose_confirm),

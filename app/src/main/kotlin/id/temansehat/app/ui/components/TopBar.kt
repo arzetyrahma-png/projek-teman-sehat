@@ -27,9 +27,6 @@ import id.temansehat.app.R
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Bilah judul layar, bukan TopAppBar Material. Isi [onBack] untuk menampilkan tombol kembali.
- */
 @Composable
 fun TsTopBar(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null) {
   Row(

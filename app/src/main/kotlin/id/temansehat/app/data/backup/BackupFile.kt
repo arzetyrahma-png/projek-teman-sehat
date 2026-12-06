@@ -2,9 +2,6 @@ package id.temansehat.app.data.backup
 
 import kotlinx.serialization.Serializable
 
-// Bentuk file salinan Teman Sehat (JSON). Tanggal dan jam ditulis sebagai teks ISO 8601
-// supaya file tetap terbaca walaupun struktur database berubah.
-
 @Serializable
 data class BackupFile(
   val format: String,
@@ -18,10 +15,8 @@ data class BackupFile(
   val measurements: List<MeasurementDto> = emptyList(),
 ) {
   companion object {
-    /** Penanda bahwa file ini salinan Teman Sehat. */
     const val FORMAT = "teman-sehat-backup"
 
-    /** Versi format file. Naikkan jika bentuk file berubah. */
     const val VERSION = 1
   }
 }

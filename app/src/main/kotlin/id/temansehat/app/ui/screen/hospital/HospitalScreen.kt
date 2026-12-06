@@ -40,10 +40,6 @@ import id.temansehat.app.ui.components.TsTopBar
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Layar Informasi rumah sakit. Tidak butuh ViewModel karena isinya tetap.
- * Tautan jadwal dokter dicek dulu: jika tidak ada internet, muncul pesan dan tautan tidak dibuka.
- */
 @Composable
 fun HospitalRoute(onBack: () -> Unit) {
   val context = LocalContext.current
@@ -63,7 +59,6 @@ fun HospitalRoute(onBack: () -> Unit) {
   )
 }
 
-/** Isinya rumah sakit: nama, catatan, tombol jadwal dokter, lalu alamat, telepon, dan layanan. */
 @Composable
 fun HospitalScreen(onBack: () -> Unit, onOpenSchedule: () -> Unit) {
   Column(Modifier.fillMaxSize()) {
@@ -107,7 +102,6 @@ fun HospitalScreen(onBack: () -> Unit, onOpenSchedule: () -> Unit) {
   }
 }
 
-/** Satu butir informasi: judul, isi, dan sumber beserta tanggal pembaruannya. */
 @Composable
 private fun HospitalInfo(title: String, value: String) {
   val footer =
@@ -125,7 +119,6 @@ private fun HospitalInfo(title: String, value: String) {
   }
 }
 
-/** Ada jaringan aktif yang punya akses internet. Tidak mengecek apakah situs itu bisa dibuka. */
 private fun Context.hasInternet(): Boolean {
   val manager = getSystemService(ConnectivityManager::class.java) ?: return false
   val network = manager.activeNetwork ?: return false

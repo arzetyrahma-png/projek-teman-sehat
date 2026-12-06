@@ -25,14 +25,12 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Jam buatan untuk pengujian. Zona waktu UTC supaya hasilnya sama di semua perangkat uji. */
 private class FakeClock(var now: LocalDateTime) : AppClock {
   override fun zone(): ZoneId = ZoneOffset.UTC
 
   override fun instant(): Instant = now.toInstant(ZoneOffset.UTC)
 }
 
-/** Pengujian buku dosis dengan database Room di memori. */
 @RunWith(AndroidJUnit4::class)
 class DoseLedgerTest {
   private val today = LocalDate.of(2026, 11, 12)

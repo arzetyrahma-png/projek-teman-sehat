@@ -22,11 +22,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Isi layar Cadangkan data. */
 data class BackupUiState(
   val lastBackup: LocalDate? = null,
   val busy: Boolean = false,
-  /** File yang dipilih untuk dipulihkan, menunggu konfirmasi di dialog. */
   val pendingRestore: Uri? = null,
 )
 
@@ -40,10 +38,8 @@ class BackupViewModel(private val manager: BackupManager, prefs: AppPreferences,
 
   private val _messages = Channel<Int>(Channel.BUFFERED)
 
-  /** Pesan untuk ditampilkan di snackbar (id string). */
   val messages: Flow<Int> = _messages.receiveAsFlow()
 
-  /** Nama file yang disarankan, misalnya "teman-sehat-salinan-2026-12-01.json". */
   fun suggestedFileName(format: (String) -> String): String = format(IdFormat.isoDate(clock.today()))
 
   fun export(uri: Uri) = run(R.string.backup_saved, R.string.msg_save_failed) { manager.export(uri) }

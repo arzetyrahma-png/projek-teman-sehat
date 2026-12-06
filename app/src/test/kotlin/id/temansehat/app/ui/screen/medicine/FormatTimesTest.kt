@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class FormatTimesTest {
-  /** Pengganti string resource list_and, dengan teks yang sama bentuknya. */
   private val and: (String, String) -> String = { first, last -> "$first dan $last" }
 
   @Test fun empty() = assertEquals("", formatTimes(emptyList(), and))

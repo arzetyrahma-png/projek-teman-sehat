@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import id.temansehat.app.R
 import id.temansehat.app.domain.FieldError
 
-/** Teks galat untuk setiap [FieldError]. VALUE_INVALID memakai format dengan contoh nilai. */
 @StringRes
 fun FieldError.messageRes(): Int =
   when (this) {

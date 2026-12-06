@@ -22,13 +22,10 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Isi formulir Tambah atau Ubah obat. Galat hanya muncul setelah tombol Simpan ditekan. */
 data class MedicineFormUiState(
   val isEdit: Boolean,
   val loading: Boolean,
-  /** Obat sudah selesai: isian hanya dibaca dan hanya tombol Hapus yang tampil. */
   val readOnly: Boolean = false,
-  /** Obat yang diubah tidak ada lagi (mungkin sudah dihapus). Layar akan menutup formulir. */
   val notFound: Boolean = false,
   val name: String = "",
   val dose: String = "",
@@ -39,7 +36,6 @@ data class MedicineFormUiState(
   val nameError: FieldError? = null,
   val doseError: FieldError? = null,
   val timesError: FieldError? = null,
-  /** Posisi waktu yang sama dengan waktu sebelumnya di daftar. */
   val timeDuplicateIndexes: Set<Int> = emptySet(),
   val startError: FieldError? = null,
   val endError: FieldError? = null,
@@ -47,14 +43,12 @@ data class MedicineFormUiState(
   val confirmDelete: Boolean = false,
 )
 
-/** ViewModel formulir obat. [medicineId] null berarti tambah baru; isi berasal dari repositori jika ada. */
 class MedicineFormViewModel(private val medicineId: Long?, private val repository: MedicineRepository, private val clock: AppClock) : ViewModel() {
   private val _uiState =
     MutableStateFlow(
       MedicineFormUiState(
         isEdit = medicineId != null,
         loading = medicineId != null,
-        // Obat baru mulai dengan satu waktu minum 07.00 dan tanggal mulai hari ini.
         times = if (medicineId == null) listOf(DefaultTime) else emptyList(),
         startDate = if (medicineId == null) clock.today() else null,
       )
@@ -94,7 +88,6 @@ class MedicineFormViewModel(private val medicineId: Long?, private val repositor
 
   fun onRuleChange(value: String) = change { it.copy(usageRule = value) }
 
-  /** Mengubah satu waktu. Galat waktu ganda dihapus karena daftarnya sudah berubah. */
   fun onTimeChange(index: Int, value: LocalTime) =
     change { state ->
       state.copy(
@@ -104,7 +97,6 @@ class MedicineFormViewModel(private val medicineId: Long?, private val repositor
       )
     }
 
-  /** Menghapus satu waktu. Minimal tinggal satu waktu. */
   fun onTimeRemove(index: Int) =
     change { state ->
       if (state.times.size < 2) {
@@ -118,14 +110,12 @@ class MedicineFormViewModel(private val medicineId: Long?, private val repositor
       }
     }
 
-  /** Menambah waktu: satu jam setelah waktu terakhir, atau 07.00 jika daftar kosong. */
   fun onTimeAdd() =
     change { state ->
       val next = state.times.lastOrNull()?.plusHours(1) ?: DefaultTime
       state.copy(times = state.times + next, timesError = null, timeDuplicateIndexes = emptySet())
     }
 
-  /** Tanggal selesai dicek terhadap tanggal mulai, jadi galat tanggal selesai ikut dihapus. */
   fun onStartChange(value: LocalDate) = change { it.copy(startDate = value, startError = null, endError = null) }
 
   fun onEndChange(value: LocalDate) = change { it.copy(endDate = value, endError = null) }
@@ -197,14 +187,12 @@ class MedicineFormViewModel(private val medicineId: Long?, private val repositor
     }
   }
 
-  /** Mengubah isian kecuali saat obat sudah selesai. Perubahan dari layar diabaikan di sana. */
   private fun change(block: (MedicineFormUiState) -> MedicineFormUiState) {
     if (_uiState.value.readOnly) return
     _uiState.update(block)
   }
 
   companion object {
-    /** Waktu minum pertama untuk obat baru. */
     private val DefaultTime: LocalTime = LocalTime.of(7, 0)
 
     fun factory(medicineId: Long?) = appViewModelFactory { MedicineFormViewModel(medicineId, it.medicineRepository, it.clock) }

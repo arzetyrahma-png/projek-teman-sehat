@@ -22,27 +22,17 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 
-/**
- * Buku dosis: mencatat setiap jadwal minum obat yang waktunya sudah tiba,
- * dan statusnya (belum dikonfirmasi atau sudah diminum).
- */
 class DoseRepository(private val db: AppDatabase, private val clock: AppClock) {
   private val medicineDao = db.medicineDao()
   private val logDao = db.doseLogDao()
 
-  /** Mengisi buku dosis semua obat sampai [now]. Aman dipanggil berkali-kali. */
   suspend fun catchUpAll(now: LocalDateTime = clock.now()) {
     db.withTransaction { medicineDao.getAllWithTimes().forEach { catchUp(it, now) } }
   }
 
-  /**
-   * Mengisi buku dosis satu obat sampai [now] dengan jadwalnya saat ini.
-   * Harus dipanggil di dalam transaksi, sebelum jadwal obat diubah.
-   */
   internal suspend fun catchUp(item: MedicineWithTimes, now: LocalDateTime) {
     val medicine = item.medicine
     if (!now.isAfter(medicine.ledgerThrough)) {
-      // Obat yang sudah mulai tidak boleh punya batas di masa depan, misalnya setelah jam ponsel dimundurkan.
       if (!medicine.startDate.isAfter(now.toLocalDate()) && medicine.ledgerThrough.isAfter(now)) {
         medicineDao.updateLedgerThrough(medicine.id, now)
       }
@@ -66,7 +56,6 @@ class DoseRepository(private val db: AppDatabase, private val clock: AppClock) {
     medicineDao.updateLedgerThrough(medicine.id, now)
   }
 
-  /** Daftar obat hari ini untuk Beranda. Diperbarui setiap menit dan setiap kali data berubah. */
   @OptIn(ExperimentalCoroutinesApi::class)
   fun observeToday(): Flow<List<TodayDose>> {
     val ticks = clock.minuteTicks()
@@ -77,13 +66,6 @@ class DoseRepository(private val db: AppDatabase, private val clock: AppClock) {
       .distinctUntilChanged()
   }
 
-  /**
-   * Satu jadwal minum obat untuk layar Konfirmasi minum obat.
-   *
-   * - Jika sudah ada di buku dosis: memakai status dan data yang tersimpan.
-   * - Jika belum: jadwal itu harus ada di jadwal obat saat ini; statusnya "belum tiba" atau "belum dikonfirmasi".
-   * - Hasil null jika obatnya sudah dihapus atau jadwal itu tidak ada.
-   */
   fun observeDose(medicineId: Long, date: LocalDate, time: LocalTime): Flow<TodayDose?> =
     combine(clock.minuteTicks(), medicineDao.observeWithTimes(medicineId), logDao.observe(medicineId, date, time)) { now, item, log ->
         when {
@@ -112,7 +94,6 @@ class DoseRepository(private val db: AppDatabase, private val clock: AppClock) {
       }
       .distinctUntilChanged()
 
-  /** Menandai jadwal sudah diminum. Hasil false jika obatnya sudah tidak ada atau jadwal itu tidak ada atau belum tiba. */
   suspend fun markTaken(medicineId: Long, date: LocalDate, time: LocalTime): Boolean =
     db.withTransaction {
       val confirmedAt = clock.instant()
@@ -139,14 +120,11 @@ class DoseRepository(private val db: AppDatabase, private val clock: AppClock) {
       true
     }
 
-  /** Membatalkan tanda sudah diminum ("Urungkan"). Jadwal kembali menjadi belum dikonfirmasi. */
   suspend fun markPending(medicineId: Long, date: LocalDate, time: LocalTime) {
     logDao.setStatus(medicineId, date, time, DoseStatus.PENDING, null)
   }
 
-  /** Semua baris buku dosis untuk Riwayat. */
   fun observeAll(): Flow<List<DoseLogEntity>> = logDao.observeAll()
 
-  /** Jadwal belum dikonfirmasi di antara dua tanggal, untuk mesin pengingat. */
   suspend fun pendingBetween(from: LocalDate, to: LocalDate): List<DoseLogEntity> = logDao.getPendingBetween(from, to)
 }

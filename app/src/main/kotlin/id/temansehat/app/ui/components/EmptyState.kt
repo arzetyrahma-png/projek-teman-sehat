@@ -26,9 +26,6 @@ import androidx.compose.ui.unit.dp
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Tampilan saat daftar masih kosong: ikon, satu atau dua kalimat, dan tombol tambah jika [onAction] diberikan.
- */
 @Composable
 fun EmptyState(
   icon: ImageVector,

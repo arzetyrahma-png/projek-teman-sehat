@@ -39,7 +39,6 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 
-/** Formulir Tambah atau Ubah keluhan. [complaintId] null berarti tambah baru. */
 @Composable
 fun ComplaintFormRoute(
   complaintId: Long?,
@@ -70,10 +69,6 @@ fun ComplaintFormRoute(
   )
 }
 
-/**
- * Isi formulir keluhan: tanggal dan teks keluhan. Tombol Simpan selalu di bawah,
- * dan Hapus muncul hanya saat mengubah catatan.
- */
 @Composable
 fun ComplaintFormScreen(
   state: ComplaintFormUiState,
@@ -110,7 +105,6 @@ fun ComplaintFormScreen(
         imeAction = ImeAction.Default,
       )
     }
-    // Tombol utama selalu terlihat di bawah, juga saat papan ketik terbuka.
     Column(
       modifier =
         Modifier.fillMaxWidth()

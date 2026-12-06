@@ -16,23 +16,18 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Isi layar Obat. */
 data class MedicineListUiState(
   val loading: Boolean = true,
-  /** Obat yang masih dijadwalkan, urut seperti dari repositori. Bisa diubah. */
   val active: List<MedicineWithTimes> = emptyList(),
-  /** Obat yang masa minumnya sudah lewat. Dibuka hanya untuk dihapus. */
   val finished: List<MedicineWithTimes> = emptyList(),
 ) {
   val isEmpty: Boolean
     get() = !loading && active.isEmpty() && finished.isEmpty()
 }
 
-/** Apakah masa minum obat ini sudah berakhir pada [today]. */
 internal fun MedicineWithTimes.isFinished(today: LocalDate): Boolean =
   ScheduleSpec(medicine.startDate, medicine.endDate, sortedTimes).isFinished(today)
 
-/** ViewModel layar Obat: membagi obat menjadi yang masih berjalan dan yang sudah selesai. */
 class MedicineListViewModel(repository: MedicineRepository, clock: AppClock) : ViewModel() {
   val uiState: StateFlow<MedicineListUiState> =
     combine(repository.observeAll(), clock.minuteTicks().map { it.toLocalDate() }.distinctUntilChanged()) { all, today ->

@@ -12,7 +12,6 @@ import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Membuat file salinan data dan memulihkan data dari file salinan, lewat pemilih file Android. */
 class BackupManager(
   private val context: Context,
   private val db: AppDatabase,
@@ -21,13 +20,11 @@ class BackupManager(
   private val reminderEngine: ReminderEngine,
   private val notifications: Notifications,
 ) {
-  /** Hasil pemulihan. */
   enum class RestoreResult {
     RESTORED,
     INVALID_FILE,
   }
 
-  /** Menulis semua data ke [uri]. Melempar [IOException] jika file tidak bisa ditulis. */
   suspend fun export(uri: Uri) {
     val text =
       db.withTransaction {
@@ -48,10 +45,6 @@ class BackupManager(
     prefs.setLastBackupDate(clock.today())
   }
 
-  /**
-   * Mengganti semua data dengan isi file di [uri]. File diperiksa seluruhnya dulu;
-   * jika tidak sah, data di ponsel tidak berubah.
-   */
   suspend fun restore(uri: Uri): RestoreResult {
     val text =
       withContext(Dispatchers.IO) {
@@ -64,7 +57,6 @@ class BackupManager(
     val content = BackupCodec.decode(text) ?: return RestoreResult.INVALID_FILE
 
     db.withTransaction {
-      // Hapus anak sebelum induk, lalu isi induk sebelum anak.
       db.doseLogDao().deleteAll()
       db.medicineDao().deleteAll()
       db.checkupDao().deleteAll()
@@ -80,21 +72,17 @@ class BackupManager(
       db.complaintDao().insertAll(content.complaints)
       db.measurementDao().insertAll(content.measurements)
     }
-    // Notifikasi yang masih tampil menunjuk data lama, jadi semuanya dihapus.
     notifications.cancelAll()
-    // Jadwal lama dari salinan tidak dikirimi notifikasi lagi; hanya jadwal sesudah sekarang.
     prefs.setLastNotifiedThrough(clock.now())
     reminderEngine.tick()
     return RestoreResult.RESTORED
   }
 
   private companion object {
-    /** Batas ukuran file salinan: 20 MB, jauh di atas data bertahun-tahun. */
     const val MAX_FILE_BYTES = 20 * 1024 * 1024
   }
 }
 
-/** Membaca paling banyak [limit] byte. InputStream.readNBytes baru ada sejak Android 13. */
 private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
   val out = java.io.ByteArrayOutputStream()
   val buffer = ByteArray(8 * 1024)

@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Isi layar Konfirmasi minum obat. [dose] null berarti jadwalnya tidak ditemukan. */
 data class ConfirmDoseUiState(val loading: Boolean = true, val dose: TodayDose? = null)
 
 class ConfirmDoseViewModel(
@@ -35,7 +34,6 @@ class ConfirmDoseViewModel(
 
   private val _confirmed = Channel<Unit>(Channel.BUFFERED)
 
-  /** Sekali kirim setiap kali obat berhasil ditandai, untuk menampilkan pesan dengan "Urungkan". */
   val confirmed: Flow<Unit> = _confirmed.receiveAsFlow()
 
   fun confirm() {
@@ -48,7 +46,6 @@ class ConfirmDoseViewModel(
     }
   }
 
-  /** "Urungkan". Memakai lingkup aplikasi, karena pesannya bisa diketuk setelah layar ini ditutup. */
   fun undo() {
     appScope.launch { doses.markPending(key.medicineId, key.date, key.time) }
   }

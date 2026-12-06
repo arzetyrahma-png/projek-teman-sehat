@@ -56,10 +56,6 @@ import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 import java.time.LocalTime
 
-/**
- * Kolom teks dengan label di atas. [placeholder] hanya contoh format.
- * Isi [helper] untuk bantuan di bawah kolom, atau [error] untuk galat yang menggantikannya.
- */
 @Composable
 fun LabeledTextField(
   label: String,
@@ -112,10 +108,6 @@ fun LabeledTextField(
   }
 }
 
-/**
- * Kolom tanggal yang seluruh area-nya membuka DatePicker. [onClear] muncul sebagai tombol Hapus
- * hanya jika kolom [optional], sudah berisi tanggal, dan [onClear] diberikan.
- */
 @Composable
 fun DateField(
   label: String,
@@ -172,9 +164,6 @@ fun DateField(
   }
 }
 
-/**
- * Kolom jam yang membuka TimePicker 24 jam saat diketuk. [onRemove] menampilkan tombol Hapus di sebelahnya.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimeField(
@@ -233,9 +222,6 @@ fun TimeField(
   }
 }
 
-/**
- * Pilihan satu dari beberapa opsi dengan tombol radio. Seluruh baris bisa diketuk.
- */
 @Composable
 fun <T> ChoiceField(
   label: String,
@@ -276,7 +262,6 @@ fun <T> ChoiceField(
   }
 }
 
-/** Label di atas kolom isian. Kolom yang [optional] diberi "(tidak wajib)". */
 @Composable
 private fun FieldLabel(label: String, optional: Boolean) {
   Text(
@@ -286,7 +271,6 @@ private fun FieldLabel(label: String, optional: Boolean) {
   )
 }
 
-/** Teks bantuan di bawah kolom. Jika ada galat, galat yang tampil dan bantuan disembunyikan. */
 @Composable
 private fun FieldSupport(helper: String?, error: String?) {
   if (error != null) {
@@ -306,7 +290,6 @@ private fun FieldSupport(helper: String?, error: String?) {
   }
 }
 
-/** Teks contoh di dalam kolom, dipakai sebagai placeholder. */
 @Composable
 private fun ExampleText(text: String) {
   Text(
@@ -316,11 +299,6 @@ private fun ExampleText(text: String) {
   )
 }
 
-/**
- * Kolom hanya-baca yang seluruh area-nya bisa diketuk. Bentuknya sama dengan kolom teks,
- * supaya tanggal dan jam tidak terlihat seperti tombol.
- * Pembaca layar membaca isi kolom (atau teks contohnya), bukan "nonaktif".
- */
 @Composable
 private fun PickerField(
   text: String,

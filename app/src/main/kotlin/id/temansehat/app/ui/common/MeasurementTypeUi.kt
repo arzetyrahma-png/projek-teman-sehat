@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import id.temansehat.app.R
 import id.temansehat.app.data.db.MeasurementType
 
-/** Ikon untuk setiap jenis pengukuran, dipakai di daftar dan di Riwayat. */
 internal fun MeasurementType.icon(): ImageVector =
   when (this) {
     MeasurementType.BLOOD_PRESSURE -> Icons.Outlined.MonitorHeart
@@ -17,7 +16,6 @@ internal fun MeasurementType.icon(): ImageVector =
     MeasurementType.WEIGHT -> Icons.Outlined.Scale
   }
 
-/** Teks label untuk setiap jenis pengukuran, dipakai di daftar dan di formulir. */
 @StringRes
 internal fun MeasurementType.labelRes(): Int =
   when (this) {
@@ -26,7 +24,6 @@ internal fun MeasurementType.labelRes(): Int =
     MeasurementType.WEIGHT -> R.string.measurement_type_weight
   }
 
-/** Satuan dari resource, supaya teks satuan tetap lewat stringResource. */
 @StringRes
 internal fun MeasurementType.unitRes(): Int =
   when (this) {

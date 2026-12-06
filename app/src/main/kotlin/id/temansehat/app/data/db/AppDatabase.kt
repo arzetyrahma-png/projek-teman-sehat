@@ -12,10 +12,6 @@ import id.temansehat.app.data.db.dao.MeasurementDao
 import id.temansehat.app.data.db.dao.MedicineDao
 import id.temansehat.app.data.db.dao.PatientDao
 
-/**
- * Database Room Teman Sehat. Semua data disimpan di ponsel; tidak ada server.
- * Skema setiap versi disimpan di `app/schemas` untuk migrasi berikutnya.
- */
 @Database(
   entities =
     [
@@ -47,7 +43,6 @@ abstract class AppDatabase : RoomDatabase() {
   companion object {
     private const val NAME = "teman-sehat.db"
 
-    /** Membuat database. Dipanggil satu kali oleh AppContainer. */
     fun create(context: Context): AppDatabase =
       Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME).build()
   }

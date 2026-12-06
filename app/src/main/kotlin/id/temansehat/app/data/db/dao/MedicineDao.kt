@@ -13,20 +13,14 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import kotlinx.coroutines.flow.Flow
 
-/** Obat beserta semua waktu minumnya. */
 data class MedicineWithTimes(
   @Embedded val medicine: MedicineEntity,
   @Relation(parentColumn = "id", entityColumn = "medicineId") val times: List<MedicineTimeEntity>,
 ) {
-  /** Waktu minum yang sudah diurutkan dari pagi ke malam. */
   val sortedTimes: List<LocalTime>
     get() = times.map { it.time }.sorted()
 }
 
-/**
- * Akses data obat dan waktu minumnya.
- * Tidak ada REPLACE: mengganti baris obat akan ikut menghapus waktu minum dan riwayatnya.
- */
 @Dao
 interface MedicineDao {
   @Transaction
@@ -54,7 +48,6 @@ interface MedicineDao {
   @Query("UPDATE medicine SET ledgerThrough = :through WHERE id = :id")
   suspend fun updateLedgerThrough(id: Long, through: LocalDateTime)
 
-  /** Menghapus obat. Waktu minum dan riwayat dosisnya ikut terhapus (CASCADE). */
   @Query("DELETE FROM medicine WHERE id = :id") suspend fun delete(id: Long)
 
   @Query("DELETE FROM medicine") suspend fun deleteAll()

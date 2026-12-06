@@ -38,10 +38,8 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 
-/** Jenis file yang boleh dipilih saat memulihkan. Aplikasi lain sering menandai file JSON sebagai octet-stream. */
 private val RestoreMimeTypes = arrayOf("application/json", "text/plain", "application/octet-stream")
 
-/** Cadangkan data: menyimpan salinan ke file dan memulihkan dari file. Tidak memakai internet. */
 @Composable
 fun BackupRoute(onBack: () -> Unit, viewModel: BackupViewModel = viewModel(factory = BackupViewModel.Factory)) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()

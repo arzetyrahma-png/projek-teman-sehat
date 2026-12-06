@@ -23,26 +23,19 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Isi formulir catatan kesehatan. Galat hanya muncul setelah tombol Simpan ditekan. */
 data class MeasurementFormUiState(
   val isEdit: Boolean,
   val loading: Boolean,
   val date: LocalDate? = null,
   val type: MeasurementType = MeasurementType.BLOOD_PRESSURE,
-  /** Teks isian Nilai, misalnya "130/85" atau "62,5". */
   val value: String = "",
   val note: String = "",
   val dateError: FieldError? = null,
-  /** REQUIRED jika kosong, VALUE_INVALID jika tidak bisa dibaca untuk jenis yang dipilih. */
   val valueError: FieldError? = null,
   val saving: Boolean = false,
   val confirmDelete: Boolean = false,
 )
 
-/**
- * Formulir Tambah atau Ubah catatan kesehatan. [measurementId] null berarti tambah baru,
- * dengan tanggal hari ini dan jenis tekanan darah.
- */
 class MeasurementFormViewModel(private val measurementId: Long?, private val repository: NotesRepository, private val clock: AppClock) : ViewModel() {
   private val _uiState =
     MutableStateFlow(
@@ -78,7 +71,6 @@ class MeasurementFormViewModel(private val measurementId: Long?, private val rep
 
   fun onDateChange(value: LocalDate) = _uiState.update { it.copy(date = value, dateError = null) }
 
-  /** Mengganti jenis menghapus galat Nilai, tetapi teks yang sudah diketik tetap ada. */
   fun onTypeChange(value: MeasurementType) = _uiState.update { it.copy(type = value, valueError = null) }
 
   fun onValueChange(value: String) = _uiState.update { it.copy(value = value, valueError = null) }

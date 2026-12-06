@@ -43,16 +43,10 @@ import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.Instant
 import java.time.LocalDate
 
-/** Indeks tab Keluhan di layar Catatan. */
 private const val TAB_COMPLAINT = 0
 
-/** Indeks tab Kesehatan di layar Catatan. */
 private const val TAB_HEALTH = 1
 
-/**
- * Layar Catatan: mengambil data dari ViewModel lalu menampilkan [NotesScreen].
- * Tab yang dipilih disimpan, jadi tetap sama setelah membuka formulir lalu kembali.
- */
 @Composable
 fun NotesRoute(
   onAddComplaint: () -> Unit,
@@ -74,10 +68,6 @@ fun NotesRoute(
   )
 }
 
-/**
- * Layar Catatan dengan dua tab: Keluhan dan Kesehatan. Setiap tab punya daftar sendiri,
- * atau keadaan kosong dengan tombol tambah.
- */
 @Composable
 fun NotesScreen(
   state: NotesUiState,
@@ -116,7 +106,6 @@ fun NotesScreen(
   }
 }
 
-/** Daftar keluhan yang terbaru di atas. Baris bisa diketuk untuk diubah. */
 @Composable
 private fun ComplaintList(complaints: List<ComplaintEntity>, onAdd: () -> Unit, onEdit: (Long) -> Unit) {
   if (complaints.isEmpty()) {
@@ -148,7 +137,6 @@ private fun ComplaintList(complaints: List<ComplaintEntity>, onAdd: () -> Unit, 
   }
 }
 
-/** Daftar catatan kesehatan yang terbaru di atas. Baris bisa diketuk untuk diubah. */
 @Composable
 private fun MeasurementList(measurements: List<MeasurementEntity>, onAdd: () -> Unit, onEdit: (Long) -> Unit) {
   if (measurements.isEmpty()) {
@@ -163,7 +151,7 @@ private fun MeasurementList(measurements: List<MeasurementEntity>, onAdd: () -> 
     Box(Modifier.fillMaxSize()) {
       LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Dimens.FabClearance)) {
         items(measurements, key = { it.id }) { measurement ->
-          // Jenis, tanggal, lalu keterangan jika ada. Keterangan yang kosong dilewati.
+
           val lines = listOfNotNull(stringResource(measurement.type.labelRes()), IdFormat.date(measurement.date), measurement.note)
           ListRow(
             icon = measurement.type.icon(),

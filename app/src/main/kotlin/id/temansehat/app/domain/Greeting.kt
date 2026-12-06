@@ -2,11 +2,9 @@ package id.temansehat.app.domain
 
 import java.time.LocalTime
 
-/** Bagian hari untuk sapaan di Beranda. */
 enum class DayPart { MORNING, NOON, AFTERNOON, EVENING }
 
 object Greeting {
-  /** Bagian hari untuk [time]. Waktu tepat di batas awal sudah masuk rentang itu, misalnya 04.00 sudah pagi. */
   fun partOf(time: LocalTime): DayPart {
     val minute = time.hour * 60 + time.minute
     return when {

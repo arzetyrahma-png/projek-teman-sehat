@@ -17,11 +17,9 @@ import id.temansehat.app.core.IdFormat
 import id.temansehat.app.data.db.CheckupEntity
 import id.temansehat.app.data.db.DoseLogEntity
 
-/** Membuat dan menampilkan notifikasi pengingat obat dan kontrol. */
 class Notifications(private val context: Context) {
   private val manager = NotificationManagerCompat.from(context)
 
-  /** Membuat kanal notifikasi. Aman dipanggil berkali-kali. */
   fun createChannels() {
     val medicine =
       NotificationChannel(CHANNEL_MEDICINE, context.getString(R.string.channel_medicine_name), NotificationManager.IMPORTANCE_HIGH).apply {
@@ -34,7 +32,6 @@ class Notifications(private val context: Context) {
     context.getSystemService(NotificationManager::class.java).createNotificationChannels(listOf(medicine, checkup))
   }
 
-  /** Apakah notifikasi pengingat obat bisa tampil: izin diberikan dan kanal obat tidak dimatikan. */
   fun canPost(): Boolean {
     if (!hasPermission() || !manager.areNotificationsEnabled()) return false
     val channel = manager.getNotificationChannel(CHANNEL_MEDICINE)
@@ -45,7 +42,6 @@ class Notifications(private val context: Context) {
     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
       ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-  /** Notifikasi "Waktunya minum obat" dengan tombol "Tandai sudah diminum". */
   fun showDose(log: DoseLogEntity) {
     if (!hasPermission()) return
     val key = DoseKey(log.medicineId, log.date, log.scheduledTime)
@@ -79,11 +75,9 @@ class Notifications(private val context: Context) {
     try {
       manager.notify(key.notificationTag, NOTIFICATION_ID, notification)
     } catch (_: SecurityException) {
-      // Izin dicabut tepat saat notifikasi dikirim. Pengingat berikutnya tetap dijadwalkan.
     }
   }
 
-  /** Notifikasi "Besok jadwal kontrol". */
   fun showCheckup(checkup: CheckupEntity) {
     if (!hasPermission()) return
     val open =
@@ -110,14 +104,11 @@ class Notifications(private val context: Context) {
     try {
       manager.notify("checkup:${checkup.id}", NOTIFICATION_ID, notification)
     } catch (_: SecurityException) {
-      // Lihat showDose.
     }
   }
 
-  /** Menghapus semua notifikasi aplikasi, misalnya setelah data dipulihkan dari salinan. */
   fun cancelAll() = manager.cancelAll()
 
-  /** Menghapus notifikasi satu jadwal obat, misalnya setelah ditandai sudah diminum. */
   fun cancelDose(key: DoseKey) = manager.cancel(key.notificationTag, NOTIFICATION_ID)
 
   companion object {

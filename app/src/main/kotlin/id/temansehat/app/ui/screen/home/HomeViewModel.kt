@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Isi Beranda. */
 data class HomeUiState(
   val loading: Boolean = true,
   val name: String = "",
@@ -36,7 +35,6 @@ data class HomeUiState(
   val today: LocalDate = LocalDate.MIN,
   val doses: List<TodayDose> = emptyList(),
   val nextCheckup: CheckupEntity? = null,
-  /** Tampilkan peringatan jika notifikasi mati atau alarm tepat waktu tidak diizinkan. */
   val showReminderWarning: Boolean = false,
 ) {
   val takenCount: Int
@@ -46,9 +44,7 @@ data class HomeUiState(
     get() = doses.isNotEmpty() && takenCount == doses.size
 }
 
-/** Kejadian sekali jalan di Beranda. */
 sealed interface HomeEvent {
-  /** Obat sudah ditandai diminum. Layar menampilkan pesan dengan tombol "Urungkan". */
   data class Confirmed(val dose: TodayDose) : HomeEvent
 }
 
@@ -81,12 +77,10 @@ class HomeViewModel(
       }
       .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
-  /** Membaca ulang pengaturan pengingat. Dipanggil setiap kali Beranda tampil lagi. */
   fun refreshReminderStatus() {
     warning.value = reminderSettings.read().showHomeWarning
   }
 
-  /** Menandai obat sudah diminum dan menghapus notifikasinya. */
   fun confirm(dose: TodayDose) {
     if (dose.state != TodayDoseState.PENDING) return
     viewModelScope.launch {
@@ -97,9 +91,7 @@ class HomeViewModel(
     }
   }
 
-  /** "Urungkan": jadwal kembali menjadi belum dikonfirmasi. */
   fun undo(dose: TodayDose) {
-    // Lingkup aplikasi: pesannya bisa diketuk setelah pindah ke tab lain.
     appScope.launch { doses.markPending(dose.medicineId, dose.date, dose.time) }
   }
 

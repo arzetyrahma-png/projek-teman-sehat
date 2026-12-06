@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Isi formulir jadwal kontrol. Galat hanya muncul setelah tombol Simpan ditekan. */
 data class CheckupFormUiState(
   val isEdit: Boolean,
   val loading: Boolean,

@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Isi formulir keluhan. Galat hanya muncul setelah tombol Simpan ditekan. */
 data class ComplaintFormUiState(
   val isEdit: Boolean,
   val loading: Boolean,
@@ -32,7 +31,6 @@ data class ComplaintFormUiState(
   val confirmDelete: Boolean = false,
 )
 
-/** Formulir Tambah atau Ubah keluhan. [complaintId] null berarti tambah baru, dengan tanggal hari ini. */
 class ComplaintFormViewModel(private val complaintId: Long?, private val repository: NotesRepository, private val clock: AppClock) : ViewModel() {
   private val _uiState =
     MutableStateFlow(

@@ -18,7 +18,6 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import kotlinx.serialization.json.Json
 
-/** Semua isi database dalam bentuk entitas, siap disimpan atau dipulihkan. */
 data class BackupContent(
   val patient: PatientEntity,
   val medicines: List<MedicineEntity>,
@@ -29,7 +28,6 @@ data class BackupContent(
   val measurements: List<MeasurementEntity>,
 )
 
-/** Mengubah isi database ke teks JSON dan sebaliknya. Tidak menyentuh database atau file. */
 object BackupCodec {
   private val json = Json {
     ignoreUnknownKeys = true
@@ -80,20 +78,13 @@ object BackupCodec {
     return json.encodeToString(BackupFile.serializer(), file)
   }
 
-  /**
-   * Membaca dan memeriksa seluruh isi file. Hasil null jika file bukan salinan Teman Sehat
-   * atau isinya rusak (format, tanggal, atau rujukan antardata tidak sah).
-   * Tidak ada data yang ditulis sebelum seluruh file lolos pemeriksaan.
-   */
   fun decode(text: String): BackupContent? =
     try {
       val file = json.decodeFromString(BackupFile.serializer(), text)
       if (file.format != BackupFile.FORMAT || file.version !in 1..BackupFile.VERSION) null else toContent(file)
     } catch (e: IllegalArgumentException) {
-      // JSON rusak (SerializationException) atau nilai enum yang tidak dikenal.
       null
     } catch (e: DateTimeException) {
-      // Tanggal atau jam yang tidak sah.
       null
     }
 

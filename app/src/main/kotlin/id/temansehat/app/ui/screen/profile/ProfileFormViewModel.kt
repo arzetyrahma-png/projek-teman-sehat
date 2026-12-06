@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Isi formulir profil. Galat hanya muncul setelah tombol Simpan ditekan. */
 data class ProfileFormUiState(
   val loading: Boolean = false,
   val name: String = "",
@@ -30,9 +29,6 @@ data class ProfileFormUiState(
   val saving: Boolean = false,
 )
 
-/**
- * ViewModel formulir profil. [onboarding] hanya menentukan apakah profil yang sudah ada dimuat dulu.
- */
 class ProfileFormViewModel(onboarding: Boolean, private val repository: ProfileRepository) : ViewModel() {
   private val _uiState = MutableStateFlow(ProfileFormUiState(loading = !onboarding))
   val uiState: StateFlow<ProfileFormUiState> = _uiState.asStateFlow()
@@ -89,7 +85,6 @@ class ProfileFormViewModel(onboarding: Boolean, private val repository: ProfileR
   }
 
   companion object {
-    /** Factory untuk [ProfileFormViewModel]. [onboarding] true saat profil dibuat pertama kali. */
     fun factory(onboarding: Boolean) = appViewModelFactory { ProfileFormViewModel(onboarding, it.profileRepository) }
   }
 }

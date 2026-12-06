@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** Riwayat pengobatan: gabungan buku dosis, kontrol yang sudah lewat, dan catatan. */
 class HistoryRepository(private val db: AppDatabase, private val clock: AppClock) {
   fun observe(filter: Flow<HistoryFilter>): Flow<List<HistoryDay>> {
     val today = clock.minuteTicks().map { it.toLocalDate() }.distinctUntilChanged()

@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-/** Isi layar Riwayat. [zone] dipakai untuk jam konfirmasi minum obat, bukan locale ponsel. */
 data class HistoryUiState(
   val loading: Boolean = true,
   val filter: HistoryFilter = HistoryFilter.ALL,
@@ -22,7 +21,6 @@ data class HistoryUiState(
   val zone: ZoneId = ZoneId.systemDefault(),
 )
 
-/** Menyimpan filter yang dipilih dan menyusun daftar Riwayat dari repositori. */
 class HistoryViewModel(repository: HistoryRepository, clock: AppClock) : ViewModel() {
   private val filter = MutableStateFlow(HistoryFilter.ALL)
 
@@ -32,7 +30,6 @@ class HistoryViewModel(repository: HistoryRepository, clock: AppClock) : ViewMod
       }
       .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HistoryUiState())
 
-  /** Memilih filter. Daftar langsung disusun ulang untuk filter itu. */
   fun selectFilter(value: HistoryFilter) {
     filter.value = value
   }

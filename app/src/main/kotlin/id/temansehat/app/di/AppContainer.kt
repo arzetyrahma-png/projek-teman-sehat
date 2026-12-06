@@ -24,17 +24,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-/**
- * Tempat semua objek bersama dibuat, satu kali untuk seluruh aplikasi.
- * ViewModel dan penerima siaran mengambil objek dari sini.
- */
 class AppContainer(context: Context) {
   private val appContext = context.applicationContext
 
-  /**
-   * Lingkup coroutine yang hidup selama proses aplikasi, untuk pekerjaan latar seperti penerima siaran.
-   * Galat dicatat ke log, bukan menghentikan aplikasi.
-   */
   val appScope =
     CoroutineScope(
       SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, e -> Log.e("TemanSehat", "Pekerjaan latar gagal", e) }
@@ -60,10 +52,6 @@ class AppContainer(context: Context) {
       alarms = alarmScheduler,
     )
 
-  /**
-   * Menjadwalkan ulang pengingat di [appScope], supaya tidak ikut batal jika layar ditutup saat menyimpan,
-   * dan galat pengingat tidak dianggap gagal menyimpan.
-   */
   private val scheduleChanged = ScheduleChangeListener { appScope.launch { reminderEngine.tick() } }
 
   val profileRepository = ProfileRepository(database.patientDao(), clock)

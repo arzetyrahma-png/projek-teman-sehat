@@ -7,7 +7,6 @@ import androidx.room.Update
 import id.temansehat.app.data.db.CheckupEntity
 import kotlinx.coroutines.flow.Flow
 
-/** Akses data jadwal kontrol. */
 @Dao
 interface CheckupDao {
   @Query("SELECT * FROM checkup ORDER BY date, id") fun observeAll(): Flow<List<CheckupEntity>>

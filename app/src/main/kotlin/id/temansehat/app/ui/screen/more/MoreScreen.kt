@@ -44,7 +44,6 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.Instant
 
-/** Layar Lainnya: mengambil profil dari ViewModel lalu menampilkan [MoreScreen]. */
 @Composable
 fun MoreRoute(
   onOpenHistory: () -> Unit,
@@ -65,10 +64,6 @@ fun MoreRoute(
   )
 }
 
-/**
- * Menu Lainnya. Kartu profil di atas hanya tampil jika profil sudah ada, lalu lima baris menu.
- * Layar ini adalah tab, jadi bagian bawahnya sudah diatur oleh bilah navigasi.
- */
 @Composable
 fun MoreScreen(
   state: MoreUiState,
@@ -123,7 +118,6 @@ fun MoreScreen(
   }
 }
 
-/** Kartu profil: inisial nama, nama, dan jenis pasien. Diketuk untuk membuka Profil. */
 @Composable
 private fun ProfileCard(profile: PatientEntity, onClick: () -> Unit, modifier: Modifier = Modifier) {
   val scheme = MaterialTheme.colorScheme
@@ -159,7 +153,6 @@ private fun ProfileCard(profile: PatientEntity, onClick: () -> Unit, modifier: M
   }
 }
 
-/** Label jenis pasien di kartu profil. */
 private fun patientTypeLabel(type: PatientType): Int =
   when (type) {
     PatientType.BPJS -> R.string.patient_type_bpjs

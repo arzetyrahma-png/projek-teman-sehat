@@ -7,7 +7,6 @@ import androidx.room.Update
 import id.temansehat.app.data.db.MeasurementEntity
 import kotlinx.coroutines.flow.Flow
 
-/** Akses data catatan kesehatan. Daftar diurutkan dari yang terbaru. */
 @Dao
 interface MeasurementDao {
   @Query("SELECT * FROM measurement ORDER BY date DESC, createdAt DESC") fun observeAll(): Flow<List<MeasurementEntity>>

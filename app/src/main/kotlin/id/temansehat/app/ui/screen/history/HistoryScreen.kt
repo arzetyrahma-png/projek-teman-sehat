@@ -62,17 +62,12 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 
-/** Layar Riwayat: mengambil daftar dari ViewModel lalu menampilkan [HistoryScreen]. */
 @Composable
 fun HistoryRoute(onBack: () -> Unit, viewModel: HistoryViewModel = viewModel(factory = HistoryViewModel.Factory)) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   HistoryScreen(state = state, onFilterSelected = viewModel::selectFilter, onBack = onBack)
 }
 
-/**
- * Riwayat pengobatan: pilihan saring di atas, lalu daftar per tanggal dengan yang terbaru di atas.
- * Baris Riwayat hanya dibaca dan tidak bisa diketuk.
- */
 @Composable
 fun HistoryScreen(state: HistoryUiState, onFilterSelected: (HistoryFilter) -> Unit, onBack: () -> Unit) {
   Column(Modifier.fillMaxSize()) {
@@ -95,13 +90,11 @@ fun HistoryScreen(state: HistoryUiState, onFilterSelected: (HistoryFilter) -> Un
   }
 }
 
-/** Satu tanggal: judul tanggal, lalu barisnya. */
 private fun LazyListScope.dayItems(day: HistoryDay, zone: ZoneId) {
   item(key = "day-${day.date}") { SectionHeader(IdFormat.dayDate(day.date)) }
   items(day.items) { entry -> HistoryRow(entry = entry, zone = zone) }
 }
 
-/** Pilihan saring: Semua, Obat, Kontrol, Catatan. Chip yang dipilih diberi ikon centang. */
 @Composable
 private fun FilterRow(selected: HistoryFilter, onSelect: (HistoryFilter) -> Unit) {
   val checkIcon: @Composable () -> Unit = {
@@ -129,7 +122,6 @@ private fun FilterRow(selected: HistoryFilter, onSelect: (HistoryFilter) -> Unit
   }
 }
 
-/** Label chip untuk tiap filter. */
 private fun filterLabel(filter: HistoryFilter): Int =
   when (filter) {
     HistoryFilter.ALL -> R.string.history_filter_all
@@ -138,7 +130,6 @@ private fun filterLabel(filter: HistoryFilter): Int =
     HistoryFilter.NOTES -> R.string.history_filter_notes
   }
 
-/** Satu baris Riwayat sesuai jenisnya. Semua redup dan tidak bisa diketuk. */
 @Composable
 private fun HistoryRow(entry: HistoryItem, zone: ZoneId) {
   when (entry) {
@@ -161,7 +152,6 @@ private fun HistoryRow(entry: HistoryItem, zone: ZoneId) {
   }
 }
 
-/** Baris obat: jadwal, jam konfirmasi jika sudah diminum, dan label status. */
 @Composable
 private fun DoseRow(log: DoseLogEntity, zone: ZoneId) {
   val taken = log.status == DoseStatus.TAKEN
@@ -185,13 +175,11 @@ private fun DoseRow(log: DoseLogEntity, zone: ZoneId) {
   )
 }
 
-/** Baris catatan kesehatan: jenis pengukuran sebagai judul, nilai dengan satuan sebagai keterangan. */
 @Composable
 private fun MeasurementRow(measurement: MeasurementEntity) {
   val value = MeasurementValues.format(measurement.type, measurement.value1, measurement.value2)
   ListRow(
     icon = measurement.type.icon(),
-    // Seperti desain: "Berat badan 62 kg", dengan keterangan "Catatan kesehatan".
     title =
       stringResource(
         R.string.history_measurement_title,

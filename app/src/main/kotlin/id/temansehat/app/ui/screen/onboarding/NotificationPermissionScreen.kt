@@ -47,16 +47,11 @@ import id.temansehat.app.ui.components.SecondaryButton
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Layar izin notifikasi. Di Android 13 ke atas, tombol Izinkan meminta izin dari sistem.
- * Di versi lebih lama, izin sudah diberikan sejak awal, jadi langsung lanjut.
- */
 @Composable
 fun NotificationPermissionRoute(onDone: () -> Unit) {
   val context = LocalContext.current
   val permissionLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-      // Diizinkan atau tidak, aplikasi tetap lanjut. Pengingat hanya tidak tampil jika ditolak.
       onDone()
     }
   NotificationPermissionScreen(
@@ -74,7 +69,6 @@ fun NotificationPermissionRoute(onDone: () -> Unit) {
   )
 }
 
-/** Tampilan layar izin notifikasi dengan contoh notifikasi dan dua tombol di bagian bawah. */
 @Composable
 fun NotificationPermissionScreen(onAllow: () -> Unit, onSkip: () -> Unit) {
   Column(Modifier.fillMaxSize().cornerGlow().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -118,7 +112,6 @@ fun NotificationPermissionScreen(onAllow: () -> Unit, onSkip: () -> Unit) {
   }
 }
 
-/** Contoh kartu notifikasi pengingat obat, supaya pengguna tahu seperti apa pengingatnya nanti. */
 @Composable
 private fun SampleNotificationCard() {
   OutlinedCard(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {

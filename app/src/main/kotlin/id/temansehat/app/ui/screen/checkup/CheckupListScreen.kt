@@ -31,17 +31,11 @@ import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.Instant
 import java.time.LocalDate
 
-/** Layar Kontrol: mengambil data dari ViewModel lalu menampilkan [CheckupListScreen]. */
 @Composable
 fun CheckupListRoute(onAdd: () -> Unit, onEdit: (Long) -> Unit, viewModel: CheckupListViewModel = viewModel(factory = CheckupListViewModel.Factory)) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   CheckupListScreen(state = state, onAdd = onAdd, onEdit = onEdit)
 }
-
-/**
- * Daftar jadwal kontrol. Jadwal "Akan datang" bisa diketuk untuk diubah.
- * Jadwal "Sudah lewat" hanya dibaca (docs/ui-brief.md, layar Kontrol).
- */
 @Composable
 fun CheckupListScreen(state: CheckupListUiState, onAdd: () -> Unit, onEdit: (Long) -> Unit) {
   Column(Modifier.fillMaxSize()) {
@@ -87,7 +81,6 @@ fun CheckupListScreen(state: CheckupListUiState, onAdd: () -> Unit, onEdit: (Lon
   }
 }
 
-/** "Poli Penyakit Dalam · dr. Rina · Bawa hasil laboratorium." Bagian yang kosong dilewati. */
 @Composable
 private fun CheckupEntity.summary(): String =
   listOfNotNull(clinic, doctorName, note).reduceOrNull { acc, part -> stringResource(R.string.separator_dot, acc, part) }.orEmpty()

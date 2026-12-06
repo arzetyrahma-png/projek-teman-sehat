@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/** Tombol utama penuh lebar. [destructive] dipakai untuk aksi hapus dengan warna merah. */
 @Composable
 fun PrimaryButton(
   text: String,
@@ -50,7 +49,6 @@ fun PrimaryButton(
   }
 }
 
-/** Tombol kedua penuh lebar dengan garis tepi, untuk aksi yang tidak utama. */
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
   OutlinedButton(
@@ -64,7 +62,6 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
   }
 }
 
-/** Tombol teks dengan target sentuh minimal 48dp. [destructive] mewarnainya merah. */
 @Composable
 fun TsTextButton(
   text: String,
@@ -82,7 +79,6 @@ fun TsTextButton(
   }
 }
 
-/** Tombol tambah berbentuk kapsul dengan ikon plus, di pojok bawah layar daftar. */
 @Composable
 fun AddFab(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
   ExtendedFloatingActionButton(

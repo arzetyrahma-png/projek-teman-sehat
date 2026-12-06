@@ -6,7 +6,6 @@ import id.temansehat.app.data.db.DoseLogEntity
 import id.temansehat.app.data.db.MeasurementEntity
 import java.time.LocalDate
 
-/** Pilihan saring di halaman Riwayat. */
 enum class HistoryFilter {
   ALL,
   MEDICINE,
@@ -14,7 +13,6 @@ enum class HistoryFilter {
   NOTES,
 }
 
-/** Satu baris di halaman Riwayat. */
 sealed interface HistoryItem {
   val date: LocalDate
 
@@ -39,15 +37,9 @@ sealed interface HistoryItem {
   }
 }
 
-/** Kumpulan baris Riwayat untuk satu tanggal. */
 data class HistoryDay(val date: LocalDate, val items: List<HistoryItem>)
 
 object History {
-  /**
-   * Menyusun Riwayat: dikelompokkan per tanggal, tanggal terbaru di atas.
-   * Dalam satu tanggal: obat menurut jam, lalu kontrol, keluhan, dan catatan kesehatan.
-   * Kontrol hanya yang tanggalnya sudah lewat (sebelum [today]).
-   */
   fun build(
     doses: List<DoseLogEntity>,
     checkups: List<CheckupEntity>,
@@ -69,7 +61,6 @@ object History {
         measurements.sortedBy { it.createdAt }.forEach { add(HistoryItem.Measurement(it)) }
       }
     }
-    // groupBy menjaga urutan di dalam setiap tanggal.
     return items.groupBy { it.date }.toSortedMap(compareByDescending { it }).map { (date, list) -> HistoryDay(date, list) }
   }
 }

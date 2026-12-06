@@ -6,10 +6,8 @@ import id.temansehat.app.data.db.dao.CheckupDao
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
-/** Isian formulir jadwal kontrol yang sudah lolos pemeriksaan. */
 data class CheckupInput(val date: LocalDate, val clinic: String, val doctorName: String?, val note: String?)
 
-/** Data jadwal kontrol. */
 class CheckupRepository(private val dao: CheckupDao, private val clock: AppClock, private val listener: ScheduleChangeListener) {
   fun observeAll(): Flow<List<CheckupEntity>> = dao.observeAll()
 
@@ -37,5 +35,4 @@ class CheckupRepository(private val dao: CheckupDao, private val clock: AppClock
   }
 }
 
-/** Teks opsional: kosong menjadi null. */
 internal fun String?.clean(): String? = this?.trim()?.ifEmpty { null }

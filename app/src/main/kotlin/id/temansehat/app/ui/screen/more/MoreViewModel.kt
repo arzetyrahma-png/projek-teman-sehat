@@ -10,10 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Isi layar Lainnya. [profile] null jika profil belum dibuat, lalu kartu profil tidak tampil. */
 data class MoreUiState(val profile: PatientEntity? = null)
 
-/** Mengambil profil untuk kartu di atas layar Lainnya. */
 class MoreViewModel(profiles: ProfileRepository) : ViewModel() {
   val uiState: StateFlow<MoreUiState> =
     profiles

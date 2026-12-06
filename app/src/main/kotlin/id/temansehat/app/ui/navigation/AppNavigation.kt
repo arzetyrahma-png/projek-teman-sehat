@@ -45,20 +45,12 @@ import id.temansehat.app.ui.screen.reminders.RemindersRoute
 import id.temansehat.app.reminder.DoseKey
 import kotlinx.coroutines.flow.Flow
 
-/** Tautan dari luar aplikasi, misalnya dari notifikasi. */
 sealed interface DeepLink {
   data class Dose(val key: DoseKey) : DeepLink
 
   data object Checkups : DeepLink
 }
 
-/**
- * Navigasi seluruh aplikasi. [startOnboarding] diputuskan sebelum fungsi ini dipanggil:
- * true jika profil belum ada.
- *
- * Tumpukan layar: Beranda selalu di dasar. Tab lain berada di atas Beranda, sehingga tombol kembali
- * dari tab mana pun membawa ke Beranda dulu.
- */
 @Composable
 fun AppNavigation(startOnboarding: Boolean, deepLinks: Flow<DeepLink>) {
   val backStack = rememberNavBackStack(if (startOnboarding) Welcome else Home)
@@ -68,7 +60,6 @@ fun AppNavigation(startOnboarding: Boolean, deepLinks: Flow<DeepLink>) {
 
   LaunchedEffect(deepLinks) {
     deepLinks.collect { link ->
-      // Selama perkenalan belum selesai, tautan dari luar diabaikan.
       if (backStack.none { it is TopLevelRoute }) return@collect
       when (link) {
         is DeepLink.Dose -> backStack.push(ConfirmDose(link.key.medicineId, link.key.date.toEpochDay(), link.key.time.toSecondOfDay()))
@@ -82,7 +73,6 @@ fun AppNavigation(startOnboarding: Boolean, deepLinks: Flow<DeepLink>) {
     Scaffold(
       contentWindowInsets = WindowInsets(0),
       snackbarHost = {
-        // Tanpa bilah bawah, pesan harus naik di atas bilah navigasi sistem dan papan ketik.
         val hostModifier = if (top is TopLevelRoute) Modifier else Modifier.windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
         SnackbarHost(snackbarHostState, hostModifier)
       },
@@ -143,15 +133,10 @@ fun AppNavigation(startOnboarding: Boolean, deepLinks: Flow<DeepLink>) {
   }
 }
 
-/**
- * Membuka layar baru di atas tumpukan. Diabaikan jika layar yang sama sudah di puncak,
- * misalnya karena tombol diketuk dua kali dengan cepat.
- */
 private fun NavBackStack<NavKey>.push(key: NavKey) {
   if (lastOrNull() != key) add(key)
 }
 
-/** Membuka tab: Beranda menjadi satu-satunya layar, tab lain diletakkan di atas Beranda. */
 private fun NavBackStack<NavKey>.showTab(tab: Tab) {
   if (tab.route == Home) replaceAll(Home) else replaceAll(Home, tab.route)
 }
@@ -161,10 +146,6 @@ private fun NavBackStack<NavKey>.replaceAll(vararg keys: NavKey) {
   addAll(keys)
 }
 
-/**
- * Menutup layar [key] jika masih di puncak tumpukan.
- * Mencegah layar lain ikut tertutup jika tombol ditekan dua kali dengan cepat.
- */
 private fun NavBackStack<NavKey>.pop(key: NavKey) {
   if (lastOrNull() == key && size > 1) removeAt(lastIndex)
 }

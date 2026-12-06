@@ -7,7 +7,6 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneOffset
 
-/** Mengubah tipe waktu Java ke angka untuk disimpan di SQLite, dan sebaliknya. */
 class Converters {
   @TypeConverter fun localDateToLong(value: LocalDate?): Long? = value?.toEpochDay()
 
@@ -21,10 +20,6 @@ class Converters {
 
   @TypeConverter fun longToInstant(value: Long?): Instant? = value?.let(Instant::ofEpochMilli)
 
-  /**
-   * Waktu setempat disimpan sebagai detik tanpa zona waktu.
-   * UTC di sini hanya cara menghitung angka, bukan zona waktu sebenarnya.
-   */
   @TypeConverter fun localDateTimeToLong(value: LocalDateTime?): Long? = value?.toEpochSecond(ZoneOffset.UTC)
 
   @TypeConverter

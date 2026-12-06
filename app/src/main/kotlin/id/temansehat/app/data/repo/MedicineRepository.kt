@@ -11,7 +11,6 @@ import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.coroutines.flow.Flow
 
-/** Isian formulir Tambah atau Ubah obat yang sudah lolos pemeriksaan. */
 data class MedicineInput(
   val name: String,
   val dose: String,
@@ -21,7 +20,6 @@ data class MedicineInput(
   val endDate: LocalDate?,
 )
 
-/** Data obat dan jadwal minumnya. */
 class MedicineRepository(
   private val db: AppDatabase,
   private val doses: DoseRepository,
@@ -36,7 +34,6 @@ class MedicineRepository(
 
   suspend fun get(id: Long): MedicineWithTimes? = dao.getWithTimes(id)
 
-  /** Menambah obat baru. Hasilnya id obat. */
   suspend fun add(input: MedicineInput): Long {
     val now = clock.now()
     val instant = clock.instant()
@@ -62,18 +59,12 @@ class MedicineRepository(
     return id
   }
 
-  /**
-   * Mengubah obat. Sebelum jadwal diubah, buku dosis diisi dulu dengan jadwal lama sampai saat ini,
-   * supaya riwayat yang sudah lewat tidak ikut berubah.
-   */
   suspend fun update(id: Long, input: MedicineInput) {
     db.withTransaction {
       val now = clock.now()
       val current = dao.getWithTimes(id) ?: return@withTransaction
       doses.catchUp(current, now)
       val old = dao.getWithTimes(id)?.medicine ?: return@withTransaction
-      // Obat yang belum mulai: batas buku dosis mengikuti tanggal mulai yang baru.
-      // Obat yang sudah mulai: batas tidak pernah mundur.
       val ledgerThrough =
         if (old.startDate.isAfter(now.toLocalDate())) DoseSchedule.initialLedgerThrough(input.startDate, now) else maxOf(old.ledgerThrough, now)
       dao.update(
@@ -97,7 +88,6 @@ class MedicineRepository(
     listener.onScheduleChanged()
   }
 
-  /** Menghapus obat beserta waktu minum dan riwayatnya. */
   suspend fun delete(id: Long) {
     dao.delete(id)
     listener.onScheduleChanged()

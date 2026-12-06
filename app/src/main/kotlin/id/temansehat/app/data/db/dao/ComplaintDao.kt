@@ -7,7 +7,6 @@ import androidx.room.Update
 import id.temansehat.app.data.db.ComplaintEntity
 import kotlinx.coroutines.flow.Flow
 
-/** Akses data catatan keluhan. Daftar diurutkan dari yang terbaru. */
 @Dao
 interface ComplaintDao {
   @Query("SELECT * FROM complaint ORDER BY date DESC, createdAt DESC") fun observeAll(): Flow<List<ComplaintEntity>>

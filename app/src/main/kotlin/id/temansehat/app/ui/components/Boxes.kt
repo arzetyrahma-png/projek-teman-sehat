@@ -20,9 +20,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Kotak keterangan dengan ikon dan teks, misalnya catatan bahwa aplikasi tidak menggantikan saran dokter.
- */
 @Composable
 fun InfoBox(text: String, modifier: Modifier = Modifier, icon: ImageVector = Icons.Outlined.Info) {
   Row(

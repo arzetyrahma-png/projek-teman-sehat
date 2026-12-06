@@ -18,25 +18,18 @@ import kotlinx.coroutines.flow.map
 private val Context.dataStore: DataStore<Preferences> by
   preferencesDataStore(
     name = "settings",
-    // File pengaturan yang rusak diganti dengan pengaturan kosong, supaya aplikasi tetap bisa dibuka.
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
   )
 
-/** Pengaturan kecil yang bukan data kesehatan, disimpan dengan DataStore. */
 class AppPreferences(context: Context) {
   private val store = context.applicationContext.dataStore
 
-  /** Tanggal salinan data terakhir dibuat, untuk layar Cadangkan data. */
   val lastBackupDate: Flow<LocalDate?> = store.data.map { prefs -> prefs[LAST_BACKUP_DAY]?.let(LocalDate::ofEpochDay) }
 
   suspend fun setLastBackupDate(date: LocalDate) {
     store.edit { it[LAST_BACKUP_DAY] = date.toEpochDay() }
   }
 
-  /**
-   * Batas waktu setempat notifikasi terakhir. Jadwal sampai waktu ini sudah diberi notifikasi,
-   * jadi tidak dikirim dua kali.
-   */
   suspend fun lastNotifiedThrough(): LocalDateTime? =
     store.data.first()[LAST_NOTIFIED_THROUGH]?.let { LocalDateTime.ofEpochSecond(it, 0, ZoneOffset.UTC) }
 

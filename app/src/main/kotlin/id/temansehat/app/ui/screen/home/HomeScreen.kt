@@ -63,7 +63,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 
-/** Beranda: sapaan, obat hari ini, dan kontrol berikutnya. */
 @Composable
 fun HomeRoute(
   onAddMedicine: () -> Unit,
@@ -75,7 +74,6 @@ fun HomeRoute(
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val snackbar = LocalAppSnackbar.current
   val resources = LocalResources.current
-  // Pengaturan bisa berubah saat pengguna keluar ke pengaturan ponsel, jadi dibaca ulang setiap kali tampil.
   LifecycleResumeEffect(Unit) {
     viewModel.refreshReminderStatus()
     onPauseOrDispose {}
@@ -180,13 +178,11 @@ fun HomeScreen(
   }
 }
 
-/** Judul bagian, misalnya "Obat hari ini". */
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
   Text(text = text, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, modifier = modifier.semantics { heading() })
 }
 
-/** Kotak hijau "Semua obat hari ini sudah diminum." */
 @Composable
 private fun AllTakenBanner() {
   val colors = LocalStatusColors.current
@@ -200,7 +196,6 @@ private fun AllTakenBanner() {
   }
 }
 
-/** Kotak kosong jika belum ada obat, dengan tombol "Tambah obat". */
 @Composable
 private fun NoMedicineCard(onAddMedicine: () -> Unit) {
   Column(
@@ -225,7 +220,6 @@ private fun NoMedicineCard(onAddMedicine: () -> Unit) {
   }
 }
 
-/** Kotak "Belum ada jadwal kontrol." dengan tombol tambah. */
 @Composable
 private fun NoCheckupCard(onAddCheckup: () -> Unit) {
   Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium).padding(24.dp)) {
@@ -235,7 +229,6 @@ private fun NoCheckupCard(onAddCheckup: () -> Unit) {
   }
 }
 
-/** Kartu kontrol berikutnya: kotak tanggal, poli, hari dan tanggal, serta catatan. */
 @Composable
 private fun NextCheckupCard(checkup: CheckupEntity) {
   Row(

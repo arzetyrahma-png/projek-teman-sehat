@@ -11,14 +11,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/**
- * Mesin pengingat. Setiap kali [tick] dipanggil:
- * 1. buku dosis diisi sampai sekarang,
- * 2. notifikasi dikirim untuk jadwal yang tiba sejak pemeriksaan terakhir (paling lama 2 jam ke belakang),
- * 3. satu alarm dipasang untuk jadwal berikutnya.
- *
- * [tick] aman dipanggil berkali-kali dan dari mana saja: alarm, siaran sistem, atau saat aplikasi dibuka.
- */
 class ReminderEngine(
   private val clock: AppClock,
   private val prefs: AppPreferences,
@@ -50,6 +42,5 @@ class ReminderEngine(
     if (next != null) alarms.schedule(next, clock.zone()) else alarms.cancel()
   }
 
-  /** Menghapus notifikasi jadwal yang sudah ditandai diminum dari dalam aplikasi. */
   fun onDoseTaken(key: DoseKey) = notifications.cancelDose(key)
 }

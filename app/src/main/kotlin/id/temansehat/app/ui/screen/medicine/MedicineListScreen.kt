@@ -35,17 +35,12 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-/** Layar Obat: mengambil data dari ViewModel lalu menampilkan [MedicineListScreen]. */
 @Composable
 fun MedicineListRoute(onAdd: () -> Unit, onEdit: (Long) -> Unit, viewModel: MedicineListViewModel = viewModel(factory = MedicineListViewModel.Factory)) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   MedicineListScreen(state = state, onAdd = onAdd, onEdit = onEdit)
 }
 
-/**
- * Daftar obat. Obat yang masih dijadwalkan bisa diketuk untuk diubah.
- * Obat yang sudah selesai ada di bagian "Sudah selesai" dan hanya bisa dihapus dari formulirnya.
- */
 @Composable
 fun MedicineListScreen(state: MedicineListUiState, onAdd: () -> Unit, onEdit: (Long) -> Unit) {
   Column(Modifier.fillMaxSize()) {
@@ -83,7 +78,6 @@ fun MedicineListScreen(state: MedicineListUiState, onAdd: () -> Unit, onEdit: (L
   }
 }
 
-/** Satu baris obat: "1 tablet, sesudah makan · 07.00 dan 19.00". */
 @Composable
 private fun MedicineRow(medicine: MedicineWithTimes, muted: Boolean, onEdit: (Long) -> Unit) {
   val detail = doseDetail(medicine.medicine.dose, medicine.medicine.usageRule)
@@ -97,12 +91,6 @@ private fun MedicineRow(medicine: MedicineWithTimes, muted: Boolean, onEdit: (Lo
   )
 }
 
-/**
- * Menggabungkan jam minum menjadi satu kalimat Bahasa Indonesia.
- * Satu jam: "07.00". Dua jam: "07.00 dan 19.00". Lebih dari dua: jam sebelumnya dipisah koma,
- * lalu [and] untuk jam terakhir, misalnya "07.00, 13.00 dan 19.00".
- * Fungsi ini inline supaya [and] boleh memanggil stringResource di layar.
- */
 internal inline fun formatTimes(times: List<String>, and: (String, String) -> String): String =
   when (times.size) {
     0 -> ""
@@ -142,7 +130,6 @@ private fun MedicineListEmptyPreview() {
   TemanSehatTheme { MedicineListScreen(state = MedicineListUiState(loading = false), onAdd = {}, onEdit = {}) }
 }
 
-/** Data obat contoh untuk pratinjau. */
 private fun medicineWithTimes(
   id: Long,
   name: String,

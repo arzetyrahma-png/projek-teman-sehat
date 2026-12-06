@@ -39,7 +39,6 @@ import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 import java.time.LocalDate
 
-/** Formulir Tambah atau Ubah jadwal kontrol. [checkupId] null berarti tambah baru. */
 @Composable
 fun CheckupFormRoute(
   checkupId: Long?,
@@ -115,7 +114,6 @@ fun CheckupFormScreen(
         imeAction = ImeAction.Done,
       )
     }
-    // Tombol utama selalu terlihat di bawah, juga saat papan ketik terbuka.
     Column(
       modifier =
         Modifier.fillMaxWidth()

@@ -39,10 +39,6 @@ import id.temansehat.app.ui.components.TsTopBar
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Formulir profil pasien. [onboarding] true saat profil dibuat pertama kali setelah Selamat datang,
- * false saat profil diubah dari menu Lainnya.
- */
 @Composable
 fun ProfileFormRoute(
   onboarding: Boolean,
@@ -75,10 +71,6 @@ fun ProfileFormRoute(
   )
 }
 
-/**
- * Tampilan formulir profil. Saat perkenalan judulnya Buat profil dan tanpa tombol kembali.
- * Isian tidak tampil selama data profil masih dimuat.
- */
 @Composable
 fun ProfileFormScreen(
   state: ProfileFormUiState,

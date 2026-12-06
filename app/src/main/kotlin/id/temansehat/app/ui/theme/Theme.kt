@@ -11,7 +11,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Skema warna terang. Versi pertama hanya memakai tema terang (docs/ui-brief.md, bagian Platform). */
 private val LightColors =
   lightColorScheme(
     primary = Teal700,
@@ -56,10 +55,6 @@ private val AppShapes =
     extraLarge = RoundedCornerShape(28.dp),
   )
 
-/**
- * Warna status yang tidak ada di skema Material.
- * Status selalu ditampilkan dengan ikon dan teks, bukan warna saja.
- */
 @Immutable
 data class StatusColors(
   val successContent: Color,
@@ -78,7 +73,6 @@ private val DefaultStatusColors =
 
 val LocalStatusColors = staticCompositionLocalOf { DefaultStatusColors }
 
-/** Tema Teman Sehat. Bungkus seluruh isi aplikasi dengan fungsi ini. */
 @Composable
 fun TemanSehatTheme(content: @Composable () -> Unit) {
   CompositionLocalProvider(LocalStatusColors provides DefaultStatusColors) {

@@ -19,10 +19,6 @@ import androidx.compose.ui.unit.dp
 import id.temansehat.app.R
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Dialog konfirmasi dengan judul, penjelasan apa yang hilang, tombol aksi, dan tombol Batal.
- * [destructive] membuat tombol aksi berwarna merah.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConfirmDialog(

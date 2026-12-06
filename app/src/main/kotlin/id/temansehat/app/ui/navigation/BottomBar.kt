@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import id.temansehat.app.R
 
-/** Lima tujuan di bilah navigasi bawah, urut seperti di desain. */
 enum class Tab(val route: TopLevelRoute, @StringRes val label: Int, val icon: ImageVector) {
   HOME(Home, R.string.nav_home, Icons.Outlined.Home),
   MEDICINE(Medicines, R.string.nav_medicine, Icons.Outlined.Medication),
@@ -29,7 +28,6 @@ enum class Tab(val route: TopLevelRoute, @StringRes val label: Int, val icon: Im
   MORE(More, R.string.nav_more, Icons.Outlined.Menu),
 }
 
-/** Bilah navigasi bawah. Label selalu tampil, tidak hanya ikon. */
 @Composable
 fun BottomBar(selected: TopLevelRoute, onSelect: (Tab) -> Unit) {
   Column {

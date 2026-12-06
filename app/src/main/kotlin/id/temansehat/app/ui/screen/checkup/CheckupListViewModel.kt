@@ -14,12 +14,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Isi layar Kontrol. */
 data class CheckupListUiState(
   val loading: Boolean = true,
-  /** Hari ini dan sesudahnya, yang paling dekat di atas. Bisa diubah. */
   val upcoming: List<CheckupEntity> = emptyList(),
-  /** Sebelum hari ini, yang terbaru di atas. Hanya dibaca. */
   val past: List<CheckupEntity> = emptyList(),
 ) {
   val isEmpty: Boolean

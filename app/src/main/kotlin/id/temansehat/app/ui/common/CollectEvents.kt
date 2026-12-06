@@ -9,7 +9,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
-/** Mengumpulkan kejadian sekali jalan dari ViewModel selama layar terlihat. */
 @Composable
 fun <T> CollectEvents(events: Flow<T>, onEvent: (T) -> Unit) {
   val lifecycleOwner = LocalLifecycleOwner.current

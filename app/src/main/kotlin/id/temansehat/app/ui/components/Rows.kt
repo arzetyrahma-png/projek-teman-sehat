@@ -32,9 +32,6 @@ import androidx.compose.ui.unit.dp
 import id.temansehat.app.ui.theme.Dimens
 import id.temansehat.app.ui.theme.TemanSehatTheme
 
-/**
- * Lingkaran berisi ikon sebagai hiasan. Ikon tidak dibacakan oleh pembaca layar.
- */
 @Composable
 fun IconCircle(
   icon: ImageVector,
@@ -56,10 +53,6 @@ fun IconCircle(
   }
 }
 
-/**
- * Baris daftar dengan ikon, judul, dan keterangan opsional. Baris yang punya [onClick] menampilkan panah.
- * [muted] dipakai untuk baris riwayat yang sudah lewat. [below] adalah isi tambahan di bawah keterangan.
- */
 @Composable
 fun ListRow(
   icon: ImageVector,
@@ -118,9 +111,6 @@ fun ListRow(
   }
 }
 
-/**
- * Judul kecil di atas sekelompok baris, misalnya Akan datang. Dibacakan sebagai judul.
- */
 @Composable
 fun SectionHeader(text: String, modifier: Modifier = Modifier) {
   Text(
